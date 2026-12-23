@@ -1,0 +1,16 @@
+services:
+  portfolio:
+    build: .
+    container_name: portfolio-web
+    restart: unless-stopped
+    ports:
+      - "8085:80"
+    # If your Nginx Proxy Manager runs in Docker on a shared network,
+    # uncomment below (replace npm_default with your actual NPM network name
+    # from `docker network ls`), then forward to `portfolio-web:80` in NPM:
+    # networks:
+    #   - npm_default
+
+# networks:
+#   npm_default:
+#     external: true
