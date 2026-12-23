@@ -48,17 +48,17 @@ function SpeakerSessionCard({
   const hasMultipleGalleries = session.galleries.length > 1;
 
   return (
-    <article className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col gap-5">
+    <article className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-5 md:p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col gap-5">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-start gap-3 min-w-0 flex-1">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-3">
+        <div className="flex items-start gap-3 min-w-0 sm:flex-1">
           <span
             className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant text-brand-orange shrink-0 mt-0.5"
             aria-hidden="true"
           >
             <Mic className="w-4 h-4" />
           </span>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h2 className="font-headline text-headline-md text-light-on-surface text-balance">
               {session.title}
             </h2>
@@ -76,7 +76,7 @@ function SpeakerSessionCard({
             </div>
           </div>
         </div>
-        <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant shrink-0">
+        <span className="inline-flex w-fit items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant shrink-0 self-start">
           0{index + 1} · {session.topic}
         </span>
       </div>

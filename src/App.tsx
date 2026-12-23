@@ -92,7 +92,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen flex flex-col justify-between max-w-[820px] mx-auto px-gutter-lg py-gutter-lg md:py-gutter-xl">
+      <div className="min-h-screen flex flex-col justify-between max-w-[820px] mx-auto px-4 sm:px-gutter-lg py-gutter-lg md:py-gutter-xl">
         <Header
           onNavItemClick={(href) => {
             if (activePage) {

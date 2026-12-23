@@ -180,7 +180,7 @@ export function DetailPage({
 
         <nav
           aria-label="Detail sections"
-          className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-1 shadow-sm"
+          className="inline-flex flex-wrap items-center gap-1 rounded-2xl sm:rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-1 shadow-sm max-w-full"
         >
           {tabs.map((tab) => {
             const isActive = tab.id === section;
@@ -222,30 +222,30 @@ export function DetailPage({
 
       {/* Experience Page Content */}
       {section === 'experience' && (
-        <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-7 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-          <div className="relative pl-6 flex flex-col gap-5 border-l-2 border-light-outline-variant ml-2">
+        <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-5 md:p-7 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+          <div className="relative pl-4 sm:pl-6 flex flex-col gap-5 border-l-2 border-light-outline-variant ml-1 sm:ml-2">
             {EXPERIENCE_ITEMS.map((rawItem) => {
               const item = getLocalizedExperience(rawItem, lang);
               return (
               <article
                 key={item.id}
-                className="group/item relative rounded-xl border border-transparent p-4 -ml-2 transition-all duration-state-change ease-state-change hover:bg-light-surface-container-low/80 hover:border-light-outline-variant hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] flex flex-col gap-3"
+                className="group/item relative rounded-xl border border-transparent p-3 sm:p-4 -ml-1 sm:-ml-2 transition-all duration-state-change ease-state-change hover:bg-light-surface-container-low/80 hover:border-light-outline-variant hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] flex flex-col gap-3"
               >
                 <span
-                  className={`absolute -left-[25px] top-6 w-3 h-3 rounded-full ring-4 ring-light-surface-container-lowest transition-all duration-state-change group-hover/item:bg-brand-orange group-hover/item:scale-125 group-hover/item:ring-brand-orange/20 ${
+                  className={`absolute -left-[19px] sm:-left-[25px] top-5 sm:top-6 w-3 h-3 rounded-full ring-4 ring-light-surface-container-lowest transition-all duration-state-change group-hover/item:bg-brand-orange group-hover/item:scale-125 group-hover/item:ring-brand-orange/20 ${
                     item.isCurrent ? 'bg-brand-orange' : 'bg-light-on-surface'
                   }`}
                   aria-hidden="true"
                 />
 
-                <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-3">
                   <div className="flex items-start gap-3 min-w-0">
                     <img
                       src={item.logo}
                       alt={item.heading}
-                      className="w-10 h-10 rounded-md object-contain bg-light-surface-container-lowest border border-light-outline-variant p-1 shadow-xs shrink-0"
+                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-md object-contain bg-light-surface-container-lowest border border-light-outline-variant p-1 shadow-xs shrink-0"
                     />
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <h2 className="font-headline text-headline-md text-light-on-surface group-hover/item:text-brand-orange transition-colors duration-state-change text-balance">
                         {item.heading}
                       </h2>
@@ -255,7 +255,7 @@ export function DetailPage({
                     </div>
                   </div>
 
-                  <span className="font-mono text-mono-xs text-light-on-surface-variant tabular-nums bg-light-surface-container-low group-hover/item:bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-2.5 py-1 shrink-0 transition-colors duration-state-change">
+                  <span className="w-fit font-mono text-mono-xs text-light-on-surface-variant tabular-nums bg-light-surface-container-low group-hover/item:bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-2.5 py-1 shrink-0 transition-colors duration-state-change">
                     {item.timeline}
                   </span>
                 </div>
@@ -469,32 +469,32 @@ export function DetailPage({
                     {items.map((cert, index) => (
                       <article
                         key={cert.id}
-                        className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col gap-3 transition-all duration-state-change hover:border-light-outline hover:shadow-[0_6px_18px_rgba(0,0,0,0.05)]"
+                        className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col gap-3 transition-all duration-state-change hover:border-light-outline hover:shadow-[0_6px_18px_rgba(0,0,0,0.05)]"
                       >
-                        <div className="flex flex-wrap items-start justify-between gap-3">
-                          <div className="flex items-start gap-3 min-w-0 flex-1">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-3">
+                          <div className="flex items-start gap-3 min-w-0 sm:flex-1">
                             <span
                               className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant text-brand-orange shrink-0 mt-0.5"
                               aria-hidden="true"
                             >
                               <Award className="w-4 h-4" />
                             </span>
-                            <div className="min-w-0">
-                              <h3 className="font-title text-title-md text-light-on-surface leading-snug">
+                            <div className="min-w-0 flex-1">
+                              <h3 className="font-title text-title-md text-light-on-surface leading-snug text-pretty">
                                 {cert.title}
                               </h3>
                               <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
                                 {cert.issuer} · {cert.year}
                               </p>
                               {cert.credentialId && (
-                                <p className="font-mono text-mono-xs text-light-on-surface-muted mt-0.5">
+                                <p className="font-mono text-mono-xs text-light-on-surface-muted mt-0.5 break-all">
                                   No: {cert.credentialId}
                                 </p>
                               )}
                             </div>
                           </div>
 
-                          <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant shrink-0">
+                          <span className="inline-flex w-fit items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm text-light-on-surface-variant shrink-0 self-start">
                             {String(index + 1).padStart(2, '0')} · {cert.category}
                           </span>
                         </div>
@@ -644,8 +644,8 @@ export function DetailPage({
               )}
 
               <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-start gap-3 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <div className="flex items-start gap-3 min-w-0 sm:flex-1">
                     {project.logo && (
                       <img
                         src={project.logo}
