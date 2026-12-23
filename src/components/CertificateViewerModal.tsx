@@ -1,5 +1,6 @@
 import { ArrowUpRight, Download, ExternalLink, FileText, X } from 'lucide-react';
 import { useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import type { CertificateItem } from '../data/portfolio';
 
 interface CertificateViewerModalProps {
@@ -11,6 +12,8 @@ export function CertificateViewerModal({
   certificate,
   onClose,
 }: CertificateViewerModalProps) {
+  const { t } = useLanguage();
+
   useEffect(() => {
     if (!certificate) return;
 
@@ -76,7 +79,7 @@ export function CertificateViewerModal({
               className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Unduh PDF</span>
+              <span>{t('Unduh PDF', 'Download PDF')}</span>
             </a>
             <a
               href={certificate.fileUrl}
@@ -85,7 +88,7 @@ export function CertificateViewerModal({
               className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-outline transition-colors duration-state-change"
             >
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Tab Baru</span>
+              <span className="hidden sm:inline">{t('Tab Baru', 'New Tab')}</span>
             </a>
             {certificate.credentialUrl && (
               <a
@@ -94,13 +97,15 @@ export function CertificateViewerModal({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-outline transition-colors duration-state-change"
               >
-                <span className="hidden sm:inline">Verifikasi</span>
+                <span className="hidden sm:inline">
+                  {t('Verifikasi', 'Verify')}
+                </span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
             <button
               type="button"
-              aria-label="Tutup pratinjau sertifikat"
+              aria-label={t('Tutup pratinjau sertifikat', 'Close certificate preview')}
               onClick={onClose}
               className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change cursor-pointer"
             >

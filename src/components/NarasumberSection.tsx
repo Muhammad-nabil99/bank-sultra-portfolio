@@ -9,11 +9,13 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import {
   SOCIAL_LINKS,
   SPEAKER_SESSIONS,
   type SpeakerSession,
 } from '../data/portfolio';
+import { getLocalizedSpeaker } from '../data/translations';
 import { SocialIcon } from './Hero';
 
 const NARASUMBER_SOCIAL_ORDER = ['facebook', 'instagram', 'linkedin'] as const;
@@ -38,6 +40,7 @@ function SpeakerSessionCard({
   index: number;
   onOpenLightbox: (state: LightboxState) => void;
 }) {
+  const { t } = useLanguage();
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
   const currentGallery = session.galleries[activeGalleryIdx] ?? session.galleries[0];
   const images = currentGallery?.images ?? [];
@@ -66,7 +69,9 @@ function SpeakerSessionCard({
               </p>
               <span className="inline-flex items-center gap-1 rounded-full bg-brand-orange/10 text-brand-orange px-2.5 py-0.5 font-label text-label-sm">
                 <GraduationCap className="w-3 h-3" aria-hidden="true" />
-                <span>Jenjang {session.jenjang}</span>
+                <span>
+                  {t('Jenjang', 'Level')} {session.jenjang}
+                </span>
               </span>
             </div>
           </div>
@@ -140,7 +145,9 @@ function SpeakerSessionCard({
             {images.length > 1 && (
               <span className="inline-flex items-center gap-1.5 absolute bottom-3 right-3 rounded-full bg-light-on-surface/75 backdrop-blur-xs px-3 py-1 font-mono text-mono-xs text-light-surface-container-lowest transition-colors group-hover/photo:bg-brand-orange">
                 <Images className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Lihat {images.length} foto</span>
+                <span>
+                  {t(`Lihat ${images.length} foto`, `View ${images.length} photos`)}
+                </span>
               </span>
             )}
           </button>
@@ -179,35 +186,38 @@ function SpeakerSessionCard({
       </div>
 
       {/* Social Media Footer */}
-      <footer className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-light-outline-variant/70">
-        <span className="font-label text-label-sm text-light-on-surface-variant">
-          Lihat dokumentasi di sosial media:
-        </span>
-        <div className="flex flex-wrap items-center gap-2">
-          {NARASUMBER_SOCIAL_LINKS.map((social) => (
-            <a
-              key={social.platform}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Lihat di ${social.label}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-outline hover:bg-light-surface-container transition-colors duration-state-change"
-            >
-              <SocialIcon platform={social.platform} />
-              <span>{social.label}</span>
-              <ArrowUpRight
-                className="w-3 h-3 text-light-on-surface-muted"
-                aria-hidden="true"
-              />
-            </a>
-          ))}
-        </div>
-      </footer>
+      {!session.hideSocialLinks && (
+        <footer className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-light-outline-variant/70">
+          <span className="font-label text-label-sm text-light-on-surface-variant">
+            {t('Lihat dokumentasi di sosial media:', 'See documentation on social media:')}
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {NARASUMBER_SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.platform}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Lihat di ${social.label}`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-outline hover:bg-light-surface-container transition-colors duration-state-change"
+              >
+                <SocialIcon platform={social.platform} />
+                <span>{social.label}</span>
+                <ArrowUpRight
+                  className="w-3 h-3 text-light-on-surface-muted"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+          </div>
+        </footer>
+      )}
     </article>
   );
 }
 
 export function NarasumberSection() {
+  const { lang, t } = useLanguage();
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
   useEffect(() => {
@@ -241,14 +251,17 @@ export function NarasumberSection() {
   return (
     <>
       <div className="flex flex-col gap-6">
-        {SPEAKER_SESSIONS.map((session, index) => (
-          <SpeakerSessionCard
-            key={session.id}
-            session={session}
-            index={index}
-            onOpenLightbox={setLightbox}
-          />
-        ))}
+        {SPEAKER_SESSIONS.map((rawSession, index) => {
+          const session = getLocalizedSpeaker(rawSession, lang);
+          return (
+            <SpeakerSessionCard
+              key={session.id}
+              session={session}
+              index={index}
+              onOpenLightbox={setLightbox}
+            />
+          );
+        })}
       </div>
 
       {/* Lightbox Modal */}
@@ -271,7 +284,7 @@ export function NarasumberSection() {
                   {lightbox.title}
                 </h3>
                 <p className="font-mono text-mono-xs text-light-on-surface-variant">
-                  {lightbox.label} · Foto {lightbox.index + 1} /{' '}
+                  {lightbox.label} · {t('Foto', 'Photo')} {lightbox.index + 1} /{' '}
                   {lightbox.images.length}
                 </p>
               </div>

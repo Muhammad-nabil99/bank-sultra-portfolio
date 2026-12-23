@@ -1,11 +1,17 @@
 import { ArrowUpRight, Award, Globe, Layers, Mic, Smartphone } from 'lucide-react';
 import type { KeyboardEvent } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import {
   CERTIFICATE_ITEMS,
   EXPERIENCE_ITEMS,
   PROJECT_ITEMS,
   SPEAKER_SESSIONS,
 } from '../data/portfolio';
+import {
+  getLocalizedExperience,
+  getLocalizedProject,
+  getLocalizedSpeaker,
+} from '../data/translations';
 import { AboutCard } from './AboutCard';
 import { ContactCard } from './ContactCard';
 import type { DetailSection } from './DetailPage';
@@ -17,6 +23,8 @@ interface BentoGridProps {
 }
 
 export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
+  const { lang, t } = useLanguage();
+
   const handleCardKeyDown = (
     event: KeyboardEvent<HTMLElement>,
     section: Exclude<DetailSection, null>
@@ -50,7 +58,7 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
           <header className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1">
               <span className="font-label text-label-sm text-light-on-surface">
-                My Experience
+                {t('Pengalaman', 'My Experience')}
               </span>
             </span>
             <ArrowUpRight
@@ -59,7 +67,9 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
             />
           </header>
           <div className="relative pl-4 flex flex-col gap-2 border-l border-light-outline-variant ml-1.5">
-            {EXPERIENCE_ITEMS.slice(0, 4).map((item) => (
+            {EXPERIENCE_ITEMS.slice(0, 4).map((rawItem) => {
+              const item = getLocalizedExperience(rawItem, lang);
+              return (
               <div
                 key={item.id}
                 className="group/item relative flex items-start gap-2.5 rounded-md px-2 py-1.5 -mx-2 transition-all duration-state-change hover:bg-light-surface-container-low"
@@ -84,11 +94,13 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
                   </p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
           <footer className="mt-auto pt-2 border-t border-light-outline-variant">
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              {EXPERIENCE_ITEMS.length} experiences · Click to view all
+              {EXPERIENCE_ITEMS.length}{' '}
+              {t('pengalaman · Klik untuk melihat semua', 'experiences · Click to view all')}
             </p>
           </footer>
         </article>
@@ -106,7 +118,7 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
           <header className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1">
               <span className="font-label text-label-sm text-light-on-surface">
-                My Projects
+                {t('Proyek', 'My Projects')}
               </span>
             </span>
             <ArrowUpRight
@@ -116,7 +128,9 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
           </header>
 
           <div className="flex flex-col gap-2">
-            {PROJECT_ITEMS.slice(0, 4).map((project) => (
+            {PROJECT_ITEMS.slice(0, 4).map((rawProject) => {
+              const project = getLocalizedProject(rawProject, lang);
+              return (
               <div
                 key={project.id}
                 className="group/item flex items-start gap-2.5 rounded-md px-2 py-1.5 -mx-2 transition-all duration-state-change hover:bg-light-surface-container-low"
@@ -151,12 +165,14 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
                   </p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <footer className="mt-auto pt-2 border-t border-light-outline-variant">
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              {PROJECT_ITEMS.length} projects · Click to view all
+              {PROJECT_ITEMS.length}{' '}
+              {t('proyek · Klik untuk melihat semua', 'projects · Click to view all')}
             </p>
           </footer>
         </article>
@@ -174,7 +190,7 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
           <header className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1">
               <span className="font-label text-label-sm text-light-on-surface">
-                Narasumber
+                {t('Narasumber', 'Speaker')}
               </span>
             </span>
             <ArrowUpRight
@@ -183,8 +199,10 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
             />
           </header>
           <div className="flex flex-col gap-3">
-            {SPEAKER_SESSIONS.map((session) => (
-              <div key={session.title} className="flex items-start gap-2.5">
+            {SPEAKER_SESSIONS.map((rawSession) => {
+              const session = getLocalizedSpeaker(rawSession, lang);
+              return (
+              <div key={session.id} className="flex items-start gap-2.5">
                 <span
                   className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-surface-container-low border border-light-outline-variant text-brand-orange shrink-0 mt-0.5"
                   aria-hidden="true"
@@ -192,7 +210,7 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
                   <Mic className="w-3.5 h-3.5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-title text-title-sm text-light-on-surface leading-snug">
+                  <p className="font-title text-title-sm text-light-on-surface leading-snug line-clamp-2">
                     {session.title}
                   </p>
                   <p className="font-body text-body-sm text-light-on-surface-variant">
@@ -200,11 +218,13 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
                   </p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
           <footer className="pt-1 border-t border-light-outline-variant">
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              {SPEAKER_SESSIONS.length} sesi · Click to view details
+              {SPEAKER_SESSIONS.length}{' '}
+              {t('sesi · Klik untuk melihat detail', 'sessions · Click to view details')}
             </p>
           </footer>
         </article>
@@ -222,7 +242,7 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
           <header className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1">
               <span className="font-label text-label-sm text-light-on-surface">
-                Sertifikat
+                {t('Sertifikat', 'Certificates')}
               </span>
             </span>
             <ArrowUpRight
@@ -255,7 +275,8 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
           </div>
           <footer className="mt-auto pt-2 border-t border-light-outline-variant">
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              {CERTIFICATE_ITEMS.length} sertifikat · Click to view details
+              {CERTIFICATE_ITEMS.length}{' '}
+              {t('sertifikat · Klik untuk melihat detail', 'certificates · Click to view details')}
             </p>
           </footer>
         </article>

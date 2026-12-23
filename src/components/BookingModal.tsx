@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_EMAIL } from '../data/portfolio';
 
 interface BookingModalProps {
@@ -8,6 +9,8 @@ interface BookingModalProps {
 }
 
 export function BookingModal({ open, onClose }: BookingModalProps) {
+  const { t } = useLanguage();
+
   useEffect(() => {
     if (!open) return;
 
@@ -42,12 +45,12 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
             id="booking-title"
             className="font-headline text-headline-md text-light-on-surface"
           >
-            Book a discovery call
+            {t('Jadwalkan panggilan diskusi', 'Book a discovery call')}
           </h2>
           <button
             id="close-modal"
             type="button"
-            aria-label="Close booking dialog"
+            aria-label={t('Tutup dialog', 'Close booking dialog')}
             onClick={onClose}
             className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-low text-light-on-surface-variant cursor-pointer"
           >
@@ -56,8 +59,10 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
         </div>
 
         <p className="font-body text-body-sm text-light-on-surface-variant">
-          Reach out directly at {CONTACT_EMAIL} or pick a 30-minute intro slot to
-          discuss product design, leadership, or advisory work.
+          {t(
+            `Hubungi langsung melalui ${CONTACT_EMAIL} untuk menjadwalkan diskusi singkat mengenai proyek, peluang kerja, atau kolaborasi.`,
+            `Reach out directly at ${CONTACT_EMAIL} or pick a 30-minute intro slot to discuss engineering, product development, or collaboration.`
+          )}
         </p>
 
         <div className="flex items-center justify-end gap-2">
@@ -67,13 +72,13 @@ export function BookingModal({ open, onClose }: BookingModalProps) {
             onClick={onClose}
             className="rounded-full bg-light-surface-container-low text-light-on-surface px-4 py-2 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer"
           >
-            <span>Close</span>
+            <span>{t('Tutup', 'Close')}</span>
           </button>
           <a
             href={`mailto:${CONTACT_EMAIL}?subject=Discovery%20Call`}
             className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-md hover:bg-light-secondary transition-colors duration-state-change"
           >
-            <span>Send Email</span>
+            <span>{t('Kirim Email', 'Send Email')}</span>
           </a>
         </div>
       </div>

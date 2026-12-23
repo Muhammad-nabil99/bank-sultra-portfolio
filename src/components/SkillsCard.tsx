@@ -1,17 +1,20 @@
 import { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { HARD_SKILL_GROUPS, SOFT_SKILLS } from '../data/portfolio';
+import { SKILL_CATEGORY_ID, SOFT_SKILLS_ID } from '../data/translations';
 import { TechIcon } from './TechIcon';
 
 type SkillFilter = 'all' | 'hard' | 'soft';
 
-const FILTER_OPTIONS: { id: SkillFilter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'hard', label: 'Hard skills' },
-  { id: 'soft', label: 'Soft skills' },
-];
-
 export function SkillsCard() {
+  const { lang, t } = useLanguage();
   const [filter, setFilter] = useState<SkillFilter>('all');
+
+  const filterOptions: { id: SkillFilter; label: string }[] = [
+    { id: 'all', label: t('Semua', 'All') },
+    { id: 'hard', label: t('Hard Skills', 'Hard skills') },
+    { id: 'soft', label: t('Soft Skills', 'Soft skills') },
+  ];
 
   const showHard = filter === 'all' || filter === 'hard';
   const showSoft = filter === 'all' || filter === 'soft';
@@ -24,16 +27,16 @@ export function SkillsCard() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1">
           <span className="font-label text-label-sm text-light-on-surface">
-            Skills
+            {t('Keahlian', 'Skills')}
           </span>
         </span>
 
         <div
           role="tablist"
-          aria-label="Filter skills"
+          aria-label={t('Filter keahlian', 'Filter skills')}
           className="inline-flex items-center rounded-full bg-light-surface-container-low p-1 gap-1"
         >
-          {FILTER_OPTIONS.map((option) => {
+          {filterOptions.map((option) => {
             const isActive = filter === option.id;
             return (
               <button
@@ -63,7 +66,7 @@ export function SkillsCard() {
               aria-hidden="true"
             />
             <h3 className="font-headline text-headline-md text-light-on-surface">
-              Hard skills
+              {t('Hard Skills', 'Hard skills')}
             </h3>
           </div>
 
@@ -74,7 +77,9 @@ export function SkillsCard() {
                 className="rounded-md bg-light-surface-container-low/70 border border-light-outline-variant p-4 flex flex-col gap-2.5"
               >
                 <h4 className="font-mono text-mono-xs text-light-on-surface-variant uppercase tracking-widest">
-                  {group.category}
+                  {lang === 'id'
+                    ? (SKILL_CATEGORY_ID[group.category] ?? group.category)
+                    : group.category}
                 </h4>
                 <ul className="flex flex-wrap gap-1.5">
                   {group.items.map((skill) => (
@@ -105,7 +110,7 @@ export function SkillsCard() {
               aria-hidden="true"
             />
             <h3 className="font-headline text-headline-md text-light-on-surface">
-              Soft skills
+              {t('Soft Skills', 'Soft skills')}
             </h3>
           </div>
 
@@ -116,7 +121,7 @@ export function SkillsCard() {
                 className="rounded-md bg-light-surface-container-low/70 border border-light-outline-variant px-4 py-3 flex items-center justify-between"
               >
                 <span className="font-title text-title-sm text-light-on-surface">
-                  {skill}
+                  {lang === 'id' ? (SOFT_SKILLS_ID[skill] ?? skill) : skill}
                 </span>
                 <span
                   className="w-1.5 h-1.5 rounded-full bg-brand-orange"

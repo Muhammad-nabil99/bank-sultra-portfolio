@@ -35,6 +35,7 @@ export interface SpeakerSession {
   description?: string[];
   hashtags?: string[];
   galleries: SpeakerGallery[];
+  hideSocialLinks?: boolean;
 }
 
 export type CertificateGroupId =
@@ -235,12 +236,20 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     contract: 'Part-time',
     logo: PORTFOLIO_ASSETS.kuraFlowLogo,
     summary:
-      'Merancang dan membangun aplikasi web dan mobile Kuraflow-in secara end-to-end dengan arsitektur full-stack modern.',
+      'Merancang dan membangun aplikasi web dan mobile Kuraflow-in secara end-to-end dengan arsitektur full-stack modern menggunakan metode Agile.',
     highlights: [
       'Membangun antarmuka web dengan React.js dan aplikasi mobile dengan React Native.',
-      'Mengembangkan REST API Node.js & Express.js serta skema database relasional MySQL.',
+      'Mengembangkan REST API Node.js & Express.js, MySQL, serta optimasi Nginx & Redis.',
     ],
-    techStack: ['React.js', 'React Native', 'Node.js', 'Express.js', 'MySQL'],
+    techStack: [
+      'React.js',
+      'React Native',
+      'Node.js',
+      'Express.js',
+      'MySQL',
+      'Nginx',
+      'Redis',
+    ],
     projectId: 'kuraflow-web',
     projectPlatform: 'website',
   },
@@ -251,21 +260,29 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     timeline: '04–28 November 2026',
     team: 1,
     contract: 'Part-time',
-    logo: PORTFOLIO_ASSETS.dinasLogo,
+    logo: '/assets/project/edutech-fesival-btikp-sultra/logo.png',
     summary:
-      'Mengembangkan platform resmi Edutech Festival BTIKP Sulawesi Tenggara secara mandiri dari perancangan hingga deployment.',
+      'Mengembangkan platform resmi Edutech Festival BTIKP Sulawesi Tenggara 2026 secara mandiri untuk pendaftaran 17 Kabupaten/Kota serta portal panitia & juri.',
     highlights: [
-      'Membangun frontend interaktif dengan React.js & TypeScript serta backend Laravel.',
-      'Menyiapkan deployment berbasis Docker dan database MySQL untuk performa stabil.',
+      'Membangun frontend interaktif dengan React.js & TypeScript serta backend Laravel melalui metode Hybrid SDLC.',
+      'Menyiapkan deployment Docker, Nginx, Redis, dan database MySQL untuk stabilitas selama acara.',
     ],
-    techStack: ['TypeScript', 'React.js', 'Laravel', 'PHP', 'MySQL', 'Docker'],
+    techStack: [
+      'TypeScript',
+      'React.js',
+      'Laravel',
+      'PHP',
+      'MySQL',
+      'Nginx',
+      'Redis',
+      'Docker',
+    ],
     projectId: 'edutech-festival',
     projectPlatform: 'website',
   },
   {
     id: 'exp-media-belajar',
-    heading:
-      'Media Belajar Digital Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara',
+    heading: 'Media Belajar Digital Provinsi Sulawesi Tenggara',
     role: 'Fullstack Developer',
     timeline: '14 Oktober – Now 2026',
     team: 1,
@@ -273,39 +290,48 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     logo: PORTFOLIO_ASSETS.dinasLogo,
     isCurrent: true,
     summary:
-      'Membangun dan memelihara portal media belajar digital Provinsi Sulawesi Tenggara menggunakan metode Agile.',
+      'Membangun dan memelihara portal media pembelajaran digital Provinsi Sulawesi Tenggara menggunakan metode Agile.',
     highlights: [
       'Mengembangkan layanan backend PHP & MySQL untuk pengelolaan materi belajar daring.',
-      'Mengoptimalkan infrastruktur dengan Docker dan Cloudflare untuk akses cepat dan aman.',
+      'Mengoptimalkan infrastruktur dengan Nginx, Redis, Docker, dan Cloudflare untuk akses cepat dan aman.',
     ],
-    techStack: ['PHP', 'MySQL', 'Docker', 'Cloudflare'],
+    techStack: ['PHP', 'MySQL', 'Nginx', 'Redis', 'Docker', 'Cloudflare'],
     projectId: 'media-belajar',
     projectPlatform: 'website',
   },
   {
     id: 'exp-spmb',
     heading:
-      'SPMB (Sistem Penerimaan Murid Baru) Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara',
-    role: 'Head Of & Frontend Developer',
+      'SPMB SULTRA 2026 — Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara',
+    role: 'Head of Team & Frontend Developer',
     company: 'CV. Berdaya Mediatama',
     timeline: '22 Juni – 01 Juli 2026',
     team: 3,
     contract: 'Part-time',
     logo: PORTFOLIO_ASSETS.dinasLogo,
     summary:
-      'Memimpin tim beranggotakan 3 orang bersama CV. Berdaya Mediatama serta mengembangkan antarmuka sistem penerimaan murid baru tingkat provinsi.',
+      'Memimpin tim beranggotakan 3 orang bersama CV. Berdaya Mediatama dalam membangun SPMB SULTRA 2026 yang melayani ~60.000 pengguna dari 398 sekolah (274 SMA & 124 SMK) tanpa server down.',
     highlights: [
-      'Mengembangkan website & dashboard siswa, dashboard superadmin, dan dashboard operator sekolah.',
-      'Mengkoordinasikan jadwal pengerjaan lintas peran dengan pendekatan Waterfall.',
+      'Mengembangkan portal pendaftaran & dashboard siswa (SMA/SMK), dashboard operator sekolah, dan dashboard superadmin.',
+      'Mengoptimalkan arsitektur Waterfall dengan React.js, TypeScript, Laravel, MySQL, Nginx, Redis, Docker, dan Cloudflare.',
     ],
-    techStack: ['TypeScript', 'React.js', 'Laravel', 'PHP', 'MySQL', 'Docker', 'Cloudflare'],
+    techStack: [
+      'PHP',
+      'Laravel',
+      'TypeScript',
+      'React.js',
+      'MySQL',
+      'Nginx',
+      'Redis',
+      'Docker',
+      'Cloudflare',
+    ],
     projectId: 'spmb-sultra',
     projectPlatform: 'website',
   },
   {
     id: 'exp-sikap',
-    heading:
-      'SIKAP dan Dashboard Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara',
+    heading: 'SIKAP (Sistem Kenaikan Pangkat Pegawai)',
     role: 'Head of Team & Frontend Developer',
     company: 'CV. ANOA NUSANTARA SOLUSI',
     timeline: '20 November 2025 – 19 Desember 2025',
@@ -313,12 +339,22 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     contract: 'Part-time',
     logo: PORTFOLIO_ASSETS.anoadevLogo,
     summary:
-      'Memimpin pengembangan bersama CV. ANOA NUSANTARA SOLUSI dan membangun antarmuka Sistem Kenaikan Pangkat Pegawai (SIKAP) beserta dashboard admin.',
+      'Memimpin pengembangan bersama CV. ANOA NUSANTARA SOLUSI dan membangun Sistem Kenaikan Pangkat Pegawai (SIKAP) beserta dashboard admin Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara.',
     highlights: [
-      'Membangun portal SIKAP untuk pegawai dan dashboard verifikasi untuk admin.',
-      'Menjaga kualitas integrasi frontend React.js & TypeScript dengan backend Laravel.',
+      'Membangun portal SIKAP untuk pegawai (Desktop & Mobile) serta dashboard verifikasi untuk admin.',
+      'Mengintegrasikan frontend React.js & TypeScript dengan backend Laravel, MySQL, Nginx, Redis, Docker, dan Cloudflare.',
     ],
-    techStack: ['TypeScript', 'React.js', 'Laravel', 'PHP', 'MySQL', 'Docker', 'Cloudflare'],
+    techStack: [
+      'PHP',
+      'Laravel',
+      'TypeScript',
+      'React.js',
+      'MySQL',
+      'Nginx',
+      'Redis',
+      'Docker',
+      'Cloudflare',
+    ],
     projectId: 'sikap-pegawai',
     projectPlatform: 'website',
   },
@@ -326,17 +362,17 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     id: 'exp-web-dikbud-anoa',
     heading:
       'Website dan Dashboard Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara',
-    role: 'Head Of Team & Frontend Developer',
+    role: 'Head of Team & Frontend Developer',
     company: 'CV. ANOA NUSANTARA SOLUSI',
     timeline: '20 November 2025 – 19 Desember 2025',
     team: 3,
     contract: 'Part-time',
     logo: PORTFOLIO_ASSETS.anoadevLogo,
     summary:
-      'Mengelola proyek dan membangun website serta dashboard Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara bersama CV. ANOA NUSANTARA SOLUSI.',
+      'Mengelola proyek dan membangun website profil resmi serta dashboard manajemen konten Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara bersama CV. ANOA NUSANTARA SOLUSI.',
     highlights: [
-      'Memimpin tim 3 orang untuk pengembangan antarmuka web dan dashboard manajemen konten.',
-      'Memastikan integrasi fitur berjalan sesuai jadwal dan standar kualitas klien.',
+      'Memimpin tim 3 orang untuk pengembangan portal profil publik dan dashboard admin.',
+      'Memastikan integrasi fitur berjalan sesuai jadwal dengan metode Waterfall.',
     ],
     techStack: ['TypeScript', 'React.js', 'Laravel', 'PHP', 'MySQL'],
     projectId: 'website-profil-dikbud',
@@ -782,6 +818,7 @@ export const SPEAKER_SESSIONS: SpeakerSession[] = [
     location: 'Unaaha, Kabupaten Konawe, Sulawesi Tenggara',
     jenjang: 'SMK',
     topic: 'Digitalisasi Pembelajaran',
+    hideSocialLinks: true,
     summary:
       'Membawakan sesi pengenalan dan implementasi digitalisasi pembelajaran AI dan coding untuk mendukung kompetensi teknologi di SMK 01 Unaaha.',
     galleries: [
@@ -1094,7 +1131,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     logo: PORTFOLIO_ASSETS.dinasLogo,
     platform: 'website',
     category: 'Website · Enterprise HR System',
-    year: '09 Februari – Now 2026',
+    year: '20 November 2025 – 19 Desember 2025',
     sdlc: 'Waterfall',
     company: 'CV. ANOA NUSANTARA SOLUSI',
     previewImage:
@@ -1198,7 +1235,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     logo: PORTFOLIO_ASSETS.dinasLogo,
     platform: 'website',
     category: 'Website · Official Portal & Dashboard',
-    year: '22 Juni – 01 Juli 2026',
+    year: '20 November 2025 – 19 Desember 2025',
     sdlc: 'Waterfall',
     company: 'CV. ANOA NUSANTARA SOLUSI',
     previewImage:
@@ -1279,7 +1316,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     platform: 'android',
     category: 'Mobile · Android App',
     year: '21–30 December 2026',
-    sdlc: 'Hybrid',
+    sdlc: 'Agile',
     summary:
       'Versi mobile Kuraflow-in untuk memudahkan akses dan pengelolaan alur kerja langsung dari perangkat Android.',
     highlights: [
@@ -1287,25 +1324,28 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'Dirancang untuk pengalaman penggunaan mobile yang cepat dan praktis.',
     ],
     techStack: ['React Native', 'Node.js', 'Express.js', 'MySQL', 'Nginx', 'Redis'],
-    previewImage: PORTFOLIO_ASSETS.kuraflow,
+    previewImage: '/assets/project/kuraflow-in/production-mobile.png',
     slides: [
       {
-        title: 'Tampilan Utama Kuraflow-in Mobile',
+        stage: 'Planning',
+        title: 'Planning & Perancangan Alur',
         description:
-          'Antarmuka Android berbasis React Native yang dirancang ringkas agar pengguna dapat memantau aktivitas operasional di mana saja.',
-        image: PORTFOLIO_ASSETS.kuraflow,
+          'Penyusunan kebutuhan fitur, backlog sprint, serta alur pengelolaan arus kas dan operasional Kuraflow-in menggunakan pendekatan Agile.',
+        image: '/assets/project/kuraflow-in/planning.jpeg',
       },
       {
-        title: 'Sinkronisasi Real-Time dengan API',
+        stage: 'Development',
+        title: 'Development (Implementasi Kode)',
         description:
-          'Terhubung langsung ke backend Node.js, Express.js, dan database MySQL sehingga data mobile dan web selalu tersinkronisasi.',
-        image: PORTFOLIO_ASSETS.kuraflow,
+          'Pengembangan aplikasi mobile React Native yang terhubung ke REST API Node.js & Express.js dan database MySQL.',
+        image: '/assets/project/kuraflow-in/development.jpeg',
       },
       {
-        title: 'Performa & Pengalaman Pengguna',
+        stage: 'Production · Mobile',
+        title: 'Production Mobile Kuraflow-in',
         description:
-          'Navigasi mobile yang responsif dan ringan untuk pencatatan cepat serta pemantauan laporan harian dari genggaman.',
-        image: PORTFOLIO_ASSETS.kuraflow,
+          'Tampilan produksi aplikasi mobile Kuraflow-in untuk memantau aktivitas dan laporan harian langsung dari perangkat Android.',
+        image: '/assets/project/kuraflow-in/production-mobile.png',
       },
     ],
   },

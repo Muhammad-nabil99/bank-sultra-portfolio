@@ -1,14 +1,17 @@
-import { Menu, X } from 'lucide-react';
+import { Globe, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { CONTACT_EMAIL, NAV_ITEMS, PORTFOLIO_ASSETS } from '../data/portfolio';
+import { useLanguage } from '../context/LanguageContext';
+import { NAV_ITEMS_BY_LANG } from '../data/translations';
 
 interface HeaderProps {
   onNavItemClick?: (href: string) => void;
 }
 
 export function Header({ onNavItemClick }: HeaderProps) {
+  const { lang, setLang, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuContainerRef = useRef<HTMLDivElement>(null);
+  const navItems = NAV_ITEMS_BY_LANG[lang];
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -37,28 +40,48 @@ export function Header({ onNavItemClick }: HeaderProps) {
   }, [menuOpen]);
 
   return (
-    <header className="flex items-center justify-between relative">
-      <a
-        href={`mailto:${CONTACT_EMAIL}`}
-        className="inline-flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
+    <header className="flex items-center justify-end gap-2.5 relative">
+      {/* Language Switcher (ID / EN) */}
+      <div
+        role="group"
+        aria-label={t('Pilih bahasa', 'Select language')}
+        className="inline-flex items-center gap-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-1 shadow-sm"
       >
-        <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border-2 border-light-surface-container-lowest shadow-sm overflow-hidden bg-light-surface-container-low shrink-0">
-          <img
-            src={PORTFOLIO_ASSETS.portrait}
-            alt="Portrait of Muhammad Nabil"
-            className="w-full h-full object-cover"
-          />
-        </span>
-        <span className="font-body text-body-sm text-light-on-surface underline underline-offset-4 decoration-light-outline group-hover:decoration-light-on-surface transition-colors duration-state-change ease-state-change">
-          {CONTACT_EMAIL}
-        </span>
-      </a>
+        <Globe
+          className="w-3.5 h-3.5 text-light-on-surface-muted ml-2 mr-1"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          onClick={() => setLang('id')}
+          aria-pressed={lang === 'id'}
+          className={`rounded-full px-2.5 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+            lang === 'id'
+              ? 'bg-light-primary text-light-on-primary'
+              : 'text-light-on-surface-variant hover:text-light-on-surface'
+          }`}
+        >
+          ID
+        </button>
+        <button
+          type="button"
+          onClick={() => setLang('en')}
+          aria-pressed={lang === 'en'}
+          className={`rounded-full px-2.5 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+            lang === 'en'
+              ? 'bg-light-primary text-light-on-primary'
+              : 'text-light-on-surface-variant hover:text-light-on-surface'
+          }`}
+        >
+          EN
+        </button>
+      </div>
 
       <div ref={menuContainerRef} className="relative">
         <button
           id="menu-toggle"
           type="button"
-          aria-label="Open navigation menu"
+          aria-label={t('Buka menu navigasi', 'Open navigation menu')}
           aria-expanded={menuOpen}
           aria-controls="nav-popover"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -74,10 +97,10 @@ export function Header({ onNavItemClick }: HeaderProps) {
         {menuOpen && (
           <nav
             id="nav-popover"
-            aria-label="Portfolio sections"
+            aria-label={t('Bagian portofolio', 'Portfolio sections')}
             className="absolute right-0 mt-gutter-sm w-44 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-xs z-20 flex flex-col gap-0.5"
           >
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}

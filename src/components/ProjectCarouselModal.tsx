@@ -6,7 +6,9 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import type { ProjectItem } from '../data/portfolio';
+import { getLocalizedProject } from '../data/translations';
 
 interface ProjectCarouselModalProps {
   project: ProjectItem | null;
@@ -15,10 +17,12 @@ interface ProjectCarouselModalProps {
 }
 
 export function ProjectCarouselModal({
-  project,
+  project: rawProject,
   initialIndex = 0,
   onClose,
 }: ProjectCarouselModalProps) {
+  const { lang, t } = useLanguage();
+  const project = rawProject ? getLocalizedProject(rawProject, lang) : null;
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
   useEffect(() => {
@@ -249,7 +253,7 @@ export function ProjectCarouselModal({
               }`}
             >
               <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Prev</span>
+              <span>{t('Sebelumnya', 'Prev')}</span>
             </button>
 
             <div className="flex items-center gap-1.5" aria-label="Slide indicators">
@@ -280,7 +284,7 @@ export function ProjectCarouselModal({
                   : 'bg-light-primary text-light-on-primary hover:bg-brand-orange cursor-pointer'
               }`}
             >
-              <span>Next</span>
+              <span>{t('Berikutnya', 'Next')}</span>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>

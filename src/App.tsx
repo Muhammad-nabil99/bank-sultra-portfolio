@@ -9,6 +9,7 @@ import { BookingModal } from './components/BookingModal';
 import { DetailPage, type DetailSection } from './components/DetailPage';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { LanguageProvider } from './context/LanguageContext';
 import type { ProjectPlatform } from './data/portfolio';
 
 function getSectionFromUrl(): DetailSection {
@@ -90,35 +91,37 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between max-w-[820px] mx-auto px-gutter-lg py-gutter-lg md:py-gutter-xl">
-      <Header
-        onNavItemClick={(href) => {
-          if (activePage) {
-            navigateHome(href);
-          }
-        }}
-      />
-      <main className="flex flex-col gap-section my-gutter-xl flex-1">
-        {activePage ? (
-          <DetailPage
-            section={activePage}
-            focusedProjectId={focusedProjectId}
-            focusedPlatform={focusedPlatform}
-            onBack={() => navigateHome()}
-            onSelectSection={navigateToDetail}
-            onOpenProject={navigateToProject}
-          />
-        ) : (
-          <>
-            <Hero onBookCall={() => setBookingOpen(true)} />
-            <BentoGrid
-              onBookCall={() => setBookingOpen(true)}
-              onSelectDetail={navigateToDetail}
+    <LanguageProvider>
+      <div className="min-h-screen flex flex-col justify-between max-w-[820px] mx-auto px-gutter-lg py-gutter-lg md:py-gutter-xl">
+        <Header
+          onNavItemClick={(href) => {
+            if (activePage) {
+              navigateHome(href);
+            }
+          }}
+        />
+        <main className="flex flex-col gap-section my-gutter-xl flex-1">
+          {activePage ? (
+            <DetailPage
+              section={activePage}
+              focusedProjectId={focusedProjectId}
+              focusedPlatform={focusedPlatform}
+              onBack={() => navigateHome()}
+              onSelectSection={navigateToDetail}
+              onOpenProject={navigateToProject}
             />
-          </>
-        )}
-      </main>
-      <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
-    </div>
+          ) : (
+            <>
+              <Hero onBookCall={() => setBookingOpen(true)} />
+              <BentoGrid
+                onBookCall={() => setBookingOpen(true)}
+                onSelectDetail={navigateToDetail}
+              />
+            </>
+          )}
+        </main>
+        <BookingModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
+      </div>
+    </LanguageProvider>
   );
 }

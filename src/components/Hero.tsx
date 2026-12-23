@@ -1,4 +1,5 @@
 import { siFacebook, siGithub, siInstagram } from 'simple-icons';
+import { useLanguage } from '../context/LanguageContext';
 import { SOCIAL_LINKS, type SocialPlatform } from '../data/portfolio';
 
 interface HeroProps {
@@ -62,19 +63,21 @@ export function SocialIcon({ platform }: { platform: SocialPlatform }) {
 }
 
 export function Hero({ onBookCall }: HeroProps) {
+  const { t } = useLanguage();
+
   return (
     <section className="max-w-[540px] mx-auto w-full flex flex-col gap-gutter-lg pt-gutter-sm">
       <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
         <span className="block">
-          Hi, I’m Muhammad Nabil!
+          {t('Halo, saya Muhammad Nabil!', 'Hi, I’m Muhammad Nabil!')}
         </span>
         <span className="block mt-1">
-          <span className="text-light-on-surface-variant font-medium">I’m a</span>
-          <span className='text-brand-orange'> Software Engineer </span>
-     
+          <span className="text-light-on-surface-variant font-medium">
+            {t('Seorang', 'I’m a')}
+          </span>
+          <span className="text-brand-orange"> Software Engineer </span>
         </span>
         <span className="flex flex-wrap items-center gap-gutter-sm mt-1">
-      
           <span
             role="status"
             className="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 shadow-[0_1px_4px_rgba(0,0,0,0.03)] align-middle"
@@ -86,7 +89,7 @@ export function Hero({ onBookCall }: HeroProps) {
               <span className="w-2 h-2 rounded-full bg-status-available" />
             </span>
             <span className="font-label text-label-md text-light-on-surface">
-              Open to work
+              {t('Siap bekerja', 'Open to work')}
             </span>
           </span>
         </span>
@@ -99,10 +102,13 @@ export function Hero({ onBookCall }: HeroProps) {
           onClick={onBookCall}
           className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.98] cursor-pointer"
         >
-          <span>Book a call</span>
+          <span>{t('Hubungi Saya!', 'Hit Me Up!')}</span>
         </button>
         <p className="font-body text-body-md text-light-on-surface max-w-[300px] text-pretty">
-          Feel free to explore my portfolio and reach out —I’d love to connect!
+          {t(
+            'Silakan jelajahi portofolio saya dan hubungi saya — saya sangat senang bisa terhubung!',
+            'Feel free to explore my portfolio and reach out — I’d love to connect!'
+          )}
         </p>
       </div>
 

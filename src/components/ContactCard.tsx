@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { CONTACT_EMAIL } from '../data/portfolio';
 
 interface ContactCardProps {
@@ -7,6 +8,7 @@ interface ContactCardProps {
 }
 
 export function ContactCard({ onBookCall }: ContactCardProps) {
+  const { t } = useLanguage();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -45,18 +47,23 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
           <header>
             <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1">
               <span className="font-label text-label-sm text-light-on-surface">
-                Contact
+                {t('Kontak', 'Contact')}
               </span>
             </span>
           </header>
 
           <div className="flex flex-col gap-1.5">
             <h3 className="font-headline text-headline-md text-light-on-surface text-balance">
-              Let’s build something great together.
+              {t(
+                'Mari bangun sesuatu yang hebat bersama.',
+                'Let’s build something great together.'
+              )}
             </h3>
             <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
-              Have a project in mind, a role to discuss, or just want to say
-              hello? Reach out directly or send a quick message.
+              {t(
+                'Punya proyek, peluang kerja, atau sekadar ingin menyapa? Hubungi langsung atau kirim pesan singkat.',
+                'Have a project in mind, a role to discuss, or just want to say hello? Reach out directly or send a quick message.'
+              )}
             </p>
           </div>
         </div>
@@ -72,7 +79,7 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
             <button
               type="button"
               onClick={handleCopyEmail}
-              aria-label="Copy email address"
+              aria-label={t('Salin alamat email', 'Copy email address')}
               className="inline-flex items-center gap-1 rounded-sm px-2 py-1 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer shrink-0"
             >
               {copied ? (
@@ -80,7 +87,7 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
               ) : (
                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
               )}
-              <span>{copied ? 'Copied' : 'Copy'}</span>
+              <span>{copied ? t('Tersalin', 'Copied') : t('Salin', 'Copy')}</span>
             </button>
           </div>
 
@@ -93,7 +100,7 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
               onClick={onBookCall}
               className="inline-flex items-center gap-1 font-label text-label-md text-brand-orange hover:underline underline-offset-4 cursor-pointer"
             >
-              <span>Book a call</span>
+              <span>{t('Hubungi Saya!', 'Hit Me Up!')}</span>
               <ArrowUpRight className="w-[15px] h-[15px]" aria-hidden="true" />
             </button>
           </div>
@@ -111,19 +118,21 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
                 <Check className="w-[15px] h-[15px]" aria-hidden="true" />
               </span>
               <h4 className="font-title text-title-sm text-light-on-surface">
-                Message ready to send
+                {t('Pesan siap dikirim', 'Message ready to send')}
               </h4>
             </div>
             <p className="font-body text-body-sm text-light-on-surface-variant">
-              Thanks, {name}. Click below to open your draft in your email app
-              addressed to {CONTACT_EMAIL}, or edit your message.
+              {t(
+                `Terima kasih, ${name}. Klik tombol di bawah untuk membuka draf di aplikasi email Anda ke ${CONTACT_EMAIL}, atau ubah pesan Anda.`,
+                `Thanks, ${name}. Click below to open your draft in your email app addressed to ${CONTACT_EMAIL}, or edit your message.`
+              )}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
                 href={mailtoHref}
                 className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-md hover:bg-light-secondary transition-colors duration-state-change"
               >
-                Open in Email App
+                {t('Buka Aplikasi Email', 'Open in Email App')}
               </a>
               <button
                 type="button"
@@ -135,7 +144,7 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
                 }}
                 className="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-4 py-2 font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer"
               >
-                Send another
+                {t('Kirim pesan lain', 'Send another')}
               </button>
             </div>
           </div>
@@ -144,14 +153,14 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="flex flex-col gap-1">
                 <span className="font-label text-label-sm text-light-on-surface-variant">
-                  Name
+                  {t('Nama', 'Name')}
                 </span>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder={t('Nama Anda', 'Your name')}
                   className="w-full rounded-sm bg-light-surface-container-low border border-light-outline-variant px-3 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-muted focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary transition-colors duration-state-change"
                 />
               </label>
@@ -164,7 +173,7 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
+                  placeholder={t('anda@contoh.com', 'you@example.com')}
                   className="w-full rounded-sm bg-light-surface-container-low border border-light-outline-variant px-3 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-muted focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary transition-colors duration-state-change"
                 />
               </label>
@@ -172,14 +181,17 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
 
             <label className="flex flex-col gap-1">
               <span className="font-label text-label-sm text-light-on-surface-variant">
-                Message
+                {t('Pesan', 'Message')}
               </span>
               <textarea
                 rows={3}
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell me about your project or idea..."
+                placeholder={t(
+                  'Ceritakan tentang proyek atau ide Anda...',
+                  'Tell me about your project or idea...'
+                )}
                 className="w-full rounded-sm bg-light-surface-container-low border border-light-outline-variant px-3 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-muted focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary transition-colors duration-state-change resize-none"
               />
             </label>
@@ -189,7 +201,7 @@ export function ContactCard({ onBookCall }: ContactCardProps) {
                 type="submit"
                 className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.98] cursor-pointer"
               >
-                Send message
+                {t('Kirim pesan', 'Send message')}
               </button>
             </div>
           </form>

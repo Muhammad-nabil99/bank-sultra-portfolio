@@ -13,6 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import {
   CERTIFICATE_GROUPS,
   CERTIFICATE_ITEMS,
@@ -24,6 +25,12 @@ import {
   type ProjectItem,
   type ProjectPlatform,
 } from '../data/portfolio';
+import {
+  getLocalizedCert,
+  getLocalizedCertGroup,
+  getLocalizedExperience,
+  getLocalizedProject,
+} from '../data/translations';
 import { CertificateViewerModal } from './CertificateViewerModal';
 import { NarasumberSection } from './NarasumberSection';
 import { ProjectCarouselModal } from './ProjectCarouselModal';
@@ -45,38 +52,54 @@ interface DetailPageProps {
   onOpenProject: (projectId?: string, platform?: ProjectPlatform) => void;
 }
 
-const PAGE_META: Record<
-  Exclude<DetailSection, null>,
-  { badge: string; title: string; subtitle: string }
-> = {
-  experience: {
-    badge: 'My Experience',
-    title: 'Career Timeline & Impact',
-    subtitle: 'Roles, key responsibilities, and technologies across my journey.',
+const PAGE_META_BY_LANG = {
+  id: {
+    experience: {
+      badge: 'Pengalaman',
+      title: 'Perjalanan Karier & Dampak',
+      subtitle: 'Peran, tanggung jawab utama, dan teknologi sepanjang perjalanan saya.',
+    },
+    narasumber: {
+      badge: 'Narasumber',
+      title: 'Workshop & Sesi Berbagi',
+      subtitle:
+        'Pengalaman sebagai narasumber workshop AI, coding, dan digitalisasi pembelajaran.',
+    },
+    certificates: {
+      badge: 'Sertifikat',
+      title: 'Sertifikat & Penghargaan',
+      subtitle: 'Daftar sertifikat pelatihan, kompetensi, dan pencapaian profesional.',
+    },
+    projects: {
+      badge: 'Proyek',
+      title: 'Karya Terpilih',
+      subtitle: 'Proyek rekayasa perangkat lunak web, mobile, dan full-stack.',
+    },
   },
-  narasumber: {
-    badge: 'Narasumber',
-    title: 'Workshop & Sesi Berbagi',
-    subtitle: 'Pengalaman sebagai narasumber workshop AI, coding, dan digitalisasi pembelajaran.',
+  en: {
+    experience: {
+      badge: 'My Experience',
+      title: 'Career Timeline & Impact',
+      subtitle: 'Roles, key responsibilities, and technologies across my journey.',
+    },
+    narasumber: {
+      badge: 'Speaker',
+      title: 'Workshops & Speaking Sessions',
+      subtitle:
+        'Speaking engagements on AI, coding workshops, and digital learning transformation.',
+    },
+    certificates: {
+      badge: 'Certificates',
+      title: 'Certificates & Credentials',
+      subtitle: 'Verified training, technical certifications, and professional credentials.',
+    },
+    projects: {
+      badge: 'My Projects',
+      title: 'Selected Work',
+      subtitle: 'Full-stack web, mobile, and interactive engineering projects.',
+    },
   },
-  certificates: {
-    badge: 'Sertifikat',
-    title: 'Sertifikat & Penghargaan',
-    subtitle: 'Daftar sertifikat narasumber, pelatihan, dan pencapaian profesional.',
-  },
-  projects: {
-    badge: 'My Projects',
-    title: 'Selected Work',
-    subtitle: 'Full-stack web, mobile, and interactive engineering projects.',
-  },
-};
-
-const TABS: { id: Exclude<DetailSection, null>; label: string }[] = [
-  { id: 'experience', label: 'Experience' },
-  { id: 'narasumber', label: 'Narasumber' },
-  { id: 'certificates', label: 'Sertifikat' },
-  { id: 'projects', label: 'Projects' },
-];
+} as const;
 
 export function DetailPage({
   section,
@@ -86,6 +109,7 @@ export function DetailPage({
   onSelectSection,
   onOpenProject,
 }: DetailPageProps) {
+  const { lang, t } = useLanguage();
   const [projectTab, setProjectTab] = useState<ProjectPlatform>(
     focusedPlatform ?? 'website'
   );
@@ -99,15 +123,22 @@ export function DetailPage({
     'all' | CertificateGroupId
   >('all');
 
+  const tabs: { id: Exclude<DetailSection, null>; label: string }[] = [
+    { id: 'experience', label: t('Pengalaman', 'Experience') },
+    { id: 'narasumber', label: t('Narasumber', 'Speaker') },
+    { id: 'certificates', label: t('Sertifikat', 'Certificates') },
+    { id: 'projects', label: t('Proyek', 'Projects') },
+  ];
+
   const openWorkLetter = (company: string, timeline: string) => {
     const letter = getWorkLetter(company);
     if (!letter) return;
     setSelectedCertificate({
       id: `work-letter-${company}`,
-      title: `Surat Keterangan Kerja — ${company}`,
+      title: `${t('Surat Keterangan Kerja', 'Work Reference Letter')} — ${company}`,
       issuer: company,
       year: timeline,
-      category: 'Surat Keterangan Kerja',
+      category: t('Surat Keterangan Kerja', 'Work Reference Letter'),
       group: 'msib',
       summary: '',
       fileUrl: letter.fileUrl,
@@ -127,7 +158,7 @@ export function DetailPage({
       });
     }
   }, [section, focusedProjectId, focusedPlatform]);
-  const meta = PAGE_META[section];
+  const meta = PAGE_META_BY_LANG[lang][section];
   const filteredProjects = PROJECT_ITEMS.filter(
     (project) => project.platform === projectTab
   );
@@ -144,14 +175,14 @@ export function DetailPage({
           className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2 font-label text-label-md text-light-on-surface shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Back to portfolio</span>
+          <span>{t('Kembali ke portofolio', 'Back to portfolio')}</span>
         </button>
 
         <nav
           aria-label="Detail sections"
           className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-1 shadow-sm"
         >
-          {TABS.map((tab) => {
+          {tabs.map((tab) => {
             const isActive = tab.id === section;
             return (
               <button
@@ -193,7 +224,9 @@ export function DetailPage({
       {section === 'experience' && (
         <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-7 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
           <div className="relative pl-6 flex flex-col gap-5 border-l-2 border-light-outline-variant ml-2">
-            {EXPERIENCE_ITEMS.map((item) => (
+            {EXPERIENCE_ITEMS.map((rawItem) => {
+              const item = getLocalizedExperience(rawItem, lang);
+              return (
               <article
                 key={item.id}
                 className="group/item relative rounded-xl border border-transparent p-4 -ml-2 transition-all duration-state-change ease-state-change hover:bg-light-surface-container-low/80 hover:border-light-outline-variant hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] flex flex-col gap-3"
@@ -241,7 +274,8 @@ export function DetailPage({
                   <span className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low group-hover/item:bg-light-surface-container-lowest border border-light-outline-variant px-2.5 py-0.5 font-label text-label-sm text-light-on-surface-variant transition-colors duration-state-change">
                     <Users className="w-3 h-3" aria-hidden="true" />
                     <span>
-                      Team: {item.team} {item.team === 1 ? 'person' : 'people'}
+                      {t('Tim', 'Team')}: {item.team}{' '}
+                      {t('orang', item.team === 1 ? 'person' : 'people')}
                     </span>
                   </span>
                 </div>
@@ -286,17 +320,24 @@ export function DetailPage({
                           className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low group-hover/item:bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface hover:border-brand-orange hover:text-brand-orange transition-colors duration-state-change cursor-pointer"
                         >
                           <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Surat Keterangan Kerja</span>
+                          <span>
+                            {t('Surat Keterangan Kerja', 'Work Reference Letter')}
+                          </span>
                         </button>
                       ) : (
                         <button
                           type="button"
                           disabled
-                          title="Surat keterangan kerja belum tersedia"
+                          title={t(
+                            'Surat keterangan kerja belum tersedia',
+                            'Work reference letter not yet available'
+                          )}
                           className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low/60 border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-muted opacity-55 cursor-not-allowed"
                         >
                           <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Surat Keterangan Kerja</span>
+                          <span>
+                            {t('Surat Keterangan Kerja', 'Work Reference Letter')}
+                          </span>
                         </button>
                       );
                     })()}
@@ -307,13 +348,14 @@ export function DetailPage({
                       }
                       className="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change cursor-pointer shrink-0"
                     >
-                      <span>View Project</span>
+                      <span>{t('Lihat Proyek', 'View Project')}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
@@ -341,7 +383,7 @@ export function DetailPage({
                   : 'bg-light-surface-container-lowest text-light-on-surface-variant border-light-outline-variant hover:text-light-on-surface hover:border-light-outline'
               }`}
             >
-              <span>Semua</span>
+              <span>{t('Semua', 'All')}</span>
               <span
                 className={`font-mono text-mono-xs ${
                   certificateFilter === 'all'
@@ -353,7 +395,8 @@ export function DetailPage({
               </span>
             </button>
 
-            {CERTIFICATE_GROUPS.map((group) => {
+            {CERTIFICATE_GROUPS.map((rawGroup) => {
+              const group = getLocalizedCertGroup(rawGroup, lang);
               const count = CERTIFICATE_ITEMS.filter(
                 (item) => item.group === group.id
               ).length;
@@ -392,10 +435,11 @@ export function DetailPage({
             {CERTIFICATE_GROUPS.filter(
               (group) =>
                 certificateFilter === 'all' || certificateFilter === group.id
-            ).map((group) => {
+            ).map((rawGroup) => {
+              const group = getLocalizedCertGroup(rawGroup, lang);
               const items = CERTIFICATE_ITEMS.filter(
                 (item) => item.group === group.id
-              );
+              ).map((item) => getLocalizedCert(item, lang));
               if (items.length === 0) return null;
 
               return (
@@ -413,7 +457,7 @@ export function DetailPage({
                         {group.heading}
                       </h2>
                       <span className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-mono-xs text-light-on-surface-variant">
-                        {items.length} sertifikat
+                        {items.length} {t('sertifikat', 'certificates')}
                       </span>
                     </div>
                     <p className="font-body text-body-sm text-light-on-surface-variant text-pretty">
@@ -469,7 +513,9 @@ export function DetailPage({
                                   className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change cursor-pointer"
                                 >
                                   <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                                  <span>Lihat Sertifikat</span>
+                                  <span>
+                                    {t('Lihat Sertifikat', 'View Certificate')}
+                                  </span>
                                 </button>
                                 <a
                                   href={cert.fileUrl}
@@ -480,7 +526,7 @@ export function DetailPage({
                                     className="w-3.5 h-3.5"
                                     aria-hidden="true"
                                   />
-                                  <span>Unduh PDF</span>
+                                  <span>{t('Unduh PDF', 'Download PDF')}</span>
                                 </a>
                               </>
                             )}
@@ -491,7 +537,7 @@ export function DetailPage({
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline transition-colors duration-state-change"
                               >
-                                <span>Verifikasi</span>
+                                <span>{t('Verifikasi', 'Verify')}</span>
                                 <ArrowUpRight
                                   className="w-3.5 h-3.5"
                                   aria-hidden="true"
@@ -566,7 +612,9 @@ export function DetailPage({
             </button>
           </div>
 
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((rawProject) => {
+            const project = getLocalizedProject(rawProject, lang);
+            return (
             <article
               key={project.id}
               id={`project-${project.id}`}
@@ -577,11 +625,11 @@ export function DetailPage({
               }`}
             >
               {project.previewImage ? (
-                <div className="w-full aspect-video rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex items-center justify-center">
+                <div className="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
                   <img
                     src={project.previewImage}
                     alt={project.title}
-                    className="w-full h-full object-contain"
+                    className="w-full h-auto block"
                   />
                 </div>
               ) : (
@@ -637,17 +685,24 @@ export function DetailPage({
                           className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface hover:border-brand-orange hover:text-brand-orange transition-colors duration-state-change cursor-pointer"
                         >
                           <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Surat Keterangan Kerja</span>
+                          <span>
+                            {t('Surat Keterangan Kerja', 'Work Reference Letter')}
+                          </span>
                         </button>
                       ) : (
                         <button
                           type="button"
                           disabled
-                          title="Surat keterangan kerja belum tersedia"
+                          title={t(
+                            'Surat keterangan kerja belum tersedia',
+                            'Work reference letter not yet available'
+                          )}
                           className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low/60 border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-muted opacity-55 cursor-not-allowed"
                         >
                           <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Surat Keterangan Kerja</span>
+                          <span>
+                            {t('Surat Keterangan Kerja', 'Work Reference Letter')}
+                          </span>
                         </button>
                       );
                     })()}
@@ -658,7 +713,7 @@ export function DetailPage({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-outline transition-colors duration-state-change"
                       >
-                        <span>Link</span>
+                        <span>{t('Tautan', 'Link')}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </a>
                     )}
@@ -666,12 +721,12 @@ export function DetailPage({
                       type="button"
                       onClick={() => {
                         setSelectedProjectSlide(0);
-                        setSelectedProject(project);
+                        setSelectedProject(rawProject);
                       }}
                       className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>See Details</span>
+                      <span>{t('Lihat Detail', 'See Details')}</span>
                     </button>
                   </div>
                 </div>
@@ -737,7 +792,8 @@ export function DetailPage({
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       )}
 
