@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#141414" />
+  <!-- Laptop Screen -->
+  <rect
+    x="13"
+    y="15"
+    width="38"
+    height="26"
+    rx="4"
+    stroke="#FFFFFF"
+    stroke-width="3"
+    fill="#1F1F1F"
+  />
+  <!-- Code Symbol </> inside screen -->
+  <path
+    d="M25 24.5L21 28L25 31.5"
+    stroke="#F97316"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M39 24.5L43 28L39 31.5"
+    stroke="#F97316"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M33.8 22.8L30.2 33.2"
+    stroke="#FFFFFF"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <!-- Laptop Base -->
+  <path
+    d="M8.5 45H55.5C55.5 47.4853 53.4853 49.5 51 49.5H13C10.5147 49.5 8.5 47.4853 8.5 45Z"
+    fill="#FFFFFF"
+  />
+</svg>
