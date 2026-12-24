@@ -72,7 +72,7 @@ export function CertificateViewerModal({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 max-w-full">
             <a
               href={certificate.fileUrl}
               download={certificate.fileName ?? `${certificate.title}.pdf`}

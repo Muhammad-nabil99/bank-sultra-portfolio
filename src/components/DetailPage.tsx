@@ -297,8 +297,8 @@ export function DetailPage({
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/70">
-                  <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/70 min-w-0">
+                  <div className="flex flex-wrap gap-1.5 min-w-0">
                     {item.techStack.map((tech) => (
                       <span
                         key={tech}
@@ -310,7 +310,7 @@ export function DetailPage({
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto max-w-full">
                     {item.company && (() => {
                       const workLetter = getWorkLetter(item.company);
                       return workLetter ? (
@@ -319,10 +319,10 @@ export function DetailPage({
                           onClick={() =>
                             openWorkLetter(item.company!, item.timeline)
                           }
-                          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low group-hover/item:bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface hover:border-brand-orange hover:text-brand-orange transition-colors duration-state-change cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low group-hover/item:bg-light-surface-container-lowest border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-brand-orange hover:text-brand-orange transition-colors duration-state-change cursor-pointer max-w-full"
                         >
-                          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>
+                          <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate">
                             {t('Surat Keterangan Kerja', 'Work Reference Letter')}
                           </span>
                         </button>
@@ -334,10 +334,10 @@ export function DetailPage({
                             'Surat keterangan kerja belum tersedia',
                             'Work reference letter not yet available'
                           )}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low/60 border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-muted opacity-55 cursor-not-allowed"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low/60 border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface-muted opacity-55 cursor-not-allowed max-w-full"
                         >
-                          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>
+                          <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate">
                             {t('Surat Keterangan Kerja', 'Work Reference Letter')}
                           </span>
                         </button>
@@ -348,10 +348,10 @@ export function DetailPage({
                       onClick={() =>
                         onOpenProject(item.projectId, item.projectPlatform)
                       }
-                      className="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change cursor-pointer"
                     >
                       <span>{t('Lihat Proyek', 'View Project')}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -506,15 +506,15 @@ export function DetailPage({
                         </p>
 
                         {(cert.fileUrl || cert.credentialUrl) && (
-                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-light-outline-variant/70">
+                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-light-outline-variant/70 max-w-full">
                             {cert.fileUrl && (
                               <>
                                 <button
                                   type="button"
                                   onClick={() => setSelectedCertificate(cert)}
-                                  className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-3 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change cursor-pointer max-w-full"
                                 >
-                                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                                  <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                   <span>
                                     {t('Lihat Sertifikat', 'View Certificate')}
                                   </span>
@@ -522,10 +522,10 @@ export function DetailPage({
                                 <a
                                   href={cert.fileUrl}
                                   download={cert.fileName ?? `${cert.title}.pdf`}
-                                  className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-outline hover:bg-light-surface-container transition-colors duration-state-change"
+                                  className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-outline hover:bg-light-surface-container transition-colors duration-state-change max-w-full"
                                 >
                                   <Download
-                                    className="w-3.5 h-3.5"
+                                    className="w-3.5 h-3.5 shrink-0"
                                     aria-hidden="true"
                                   />
                                   <span>{t('Unduh PDF', 'Download PDF')}</span>
@@ -537,11 +537,11 @@ export function DetailPage({
                                 href={cert.credentialUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline transition-colors duration-state-change"
+                                className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface hover:border-light-outline transition-colors duration-state-change max-w-full"
                               >
                                 <span>{t('Verifikasi', 'Verify')}</span>
                                 <ArrowUpRight
-                                  className="w-3.5 h-3.5"
+                                  className="w-3.5 h-3.5 shrink-0"
                                   aria-hidden="true"
                                 />
                               </a>
@@ -679,7 +679,7 @@ export function DetailPage({
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto max-w-full">
                     {project.company && (() => {
                       const workLetter = getWorkLetter(project.company);
                       return workLetter ? (
@@ -688,10 +688,10 @@ export function DetailPage({
                           onClick={() =>
                             openWorkLetter(project.company!, project.year)
                           }
-                          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface hover:border-brand-orange hover:text-brand-orange transition-colors duration-state-change cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-brand-orange hover:text-brand-orange transition-colors duration-state-change cursor-pointer max-w-full"
                         >
-                          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>
+                          <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate">
                             {t('Surat Keterangan Kerja', 'Work Reference Letter')}
                           </span>
                         </button>
@@ -703,10 +703,10 @@ export function DetailPage({
                             'Surat keterangan kerja belum tersedia',
                             'Work reference letter not yet available'
                           )}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low/60 border border-light-outline-variant px-3.5 py-1.5 font-label text-label-sm text-light-on-surface-muted opacity-55 cursor-not-allowed"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low/60 border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface-muted opacity-55 cursor-not-allowed max-w-full"
                         >
-                          <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>
+                          <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span className="truncate">
                             {t('Surat Keterangan Kerja', 'Work Reference Letter')}
                           </span>
                         </button>
@@ -720,7 +720,7 @@ export function DetailPage({
                         className="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5 font-label text-label-sm text-light-on-surface hover:border-light-outline transition-colors duration-state-change"
                       >
                         <span>{t('Tautan', 'Link')}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       </a>
                     )}
                     <button
@@ -731,7 +731,7 @@ export function DetailPage({
                       }}
                       className="inline-flex items-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-sm hover:bg-brand-orange transition-colors duration-state-change cursor-pointer"
                     >
-                      <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{t('Lihat Detail', 'See Details')}</span>
                     </button>
                   </div>
