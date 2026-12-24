@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, GraduationCap } from 'lucide-react';
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ABOUT_CONTENT, PORTFOLIO_ASSETS } from '../data/portfolio';
@@ -84,9 +84,9 @@ export function AboutCard() {
       </header>
 
       {/* Stacked Photo Carousel Left, Bio Text Right */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
         {/* Stacked Photo Carousel */}
-        <div className="md:col-span-5 flex flex-col items-center gap-4">
+        <div className="md:col-span-5 md:sticky md:top-6 flex flex-col items-center gap-4">
           <div className="relative w-full max-w-[260px] aspect-[4/5] mx-auto select-none">
             {ABOUT_PHOTOS.map((photo, idx) => {
               const offset = (idx - activeIndex + total) % total;
@@ -183,12 +183,7 @@ export function AboutCard() {
 
           {firstParagraph && (
             <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty">
-              <strong className="font-semibold uppercase tracking-wide text-light-on-surface">
-              </strong>{' '}
-              {firstParagraph.replace(
-                /^(I’m Muhammad Nabil|Saya Muhammad Nabil),\s*/i,
-                '— '
-              )}
+              {firstParagraph}
             </p>
           )}
 
@@ -200,6 +195,37 @@ export function AboutCard() {
               {paragraph}
             </p>
           ))}
+
+          {/* Education */}
+          <div className="mt-1 pt-4 border-t border-light-outline-variant/70">
+            <div className="flex items-start gap-3 rounded-lg bg-light-surface-container-low/70 border border-light-outline-variant p-3.5">
+              <span
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-brand-orange shrink-0 mt-0.5"
+                aria-hidden="true"
+              >
+                <GraduationCap className="w-4 h-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-light-on-surface-muted">
+                    {t('Pendidikan', 'Education')}
+                  </span>
+                  <span className="font-mono text-mono-xs text-light-on-surface-variant tabular-nums bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-2.5 py-0.5">
+                    2021 – 2025
+                  </span>
+                </div>
+                <p className="font-title text-title-sm text-light-on-surface mt-1">
+                  {t(
+                    'Sarjana (S1) Teknik Informatika',
+                    "Bachelor's Degree in Informatics Engineering"
+                  )}
+                </p>
+                <p className="font-body text-body-sm text-light-on-surface-variant mt-0.5">
+                  Universitas Nahdlatul Ulama Sulawesi Tenggara
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

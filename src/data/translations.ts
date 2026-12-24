@@ -35,8 +35,7 @@ export const ABOUT_ID: AboutContent = {
   headline:
     'Membangun sistem end-to-end yang andal dan skalabel di seluruh siklus pengembangan perangkat lunak.',
   paragraphs: [
-    'Saya Muhammad Nabil, seorang Software Engineer dengan pengalaman lebih dari satu tahun mengembangkan aplikasi web dan mobile full-stack, terbiasa mengelola sistem secara end-to-end di seluruh SDLC—mulai dari perancangan sistem dan pipeline CI/CD otomatis hingga deployment produksi. Didukung logika pemrograman yang kuat dan kemampuan adaptasi tinggi, saya bekerja efektif baik secara mandiri maupun dalam tim kolaboratif, bahkan di bawah tenggat waktu ketat.',
-    'Dengan fondasi kuat pada Object-Oriented Programming (OOP) dan pengembangan multi-bahasa—termasuk Java, PHP (Laravel), JavaScript/TypeScript, React, dan React Native—serta pengalaman langsung dengan database relasional seperti PostgreSQL dan MySQL, saya berfokus menulis kode yang bersih dan mudah dipelihara lintas sistem operasi untuk menghadirkan solusi perbankan dan enterprise yang andal.',
+    'Software Engineer dengan pengalaman 1+ tahun membangun aplikasi web dan mobile full-stack di seluruh SDLC—mulai dari arsitektur dan CI/CD hingga deployment. Adaptif, berorientasi logika, dan andal di bawah tenggat waktu ketat, baik bekerja secara mandiri maupun dalam tim.',
   ],
   highlights: [
     { label: 'Peran', value: 'Software Engineer' },
