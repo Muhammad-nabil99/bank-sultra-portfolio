@@ -243,6 +243,8 @@ export function DetailPage({
                     <img
                       src={item.logo}
                       alt={item.heading}
+                      loading="lazy"
+                      decoding="async"
                       className="w-9 h-9 sm:w-10 sm:h-10 rounded-md object-contain bg-light-surface-container-lowest border border-light-outline-variant p-1 shadow-xs shrink-0"
                     />
                     <div className="min-w-0 flex-1">
@@ -629,6 +631,8 @@ export function DetailPage({
                   <img
                     src={project.previewImage}
                     alt={project.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-auto block"
                   />
                 </div>
@@ -650,6 +654,8 @@ export function DetailPage({
                       <img
                         src={project.logo}
                         alt={`Logo ${project.title}`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-11 h-11 rounded-lg object-contain bg-light-surface-container-low border border-light-outline-variant p-1 shadow-xs shrink-0 mt-0.5"
                       />
                     )}

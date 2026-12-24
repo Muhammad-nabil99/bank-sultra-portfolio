@@ -157,6 +157,8 @@ export function ProjectCarouselModal({
                     <img
                       src={imgSrc}
                       alt={`${project.title} - ${slide.title} ${idx + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                     {showMoreOverlay && (
@@ -179,6 +181,7 @@ export function ProjectCarouselModal({
             <img
               src={slide.image}
               alt={`${project.title} - ${slide.title}`}
+              decoding="async"
               className="w-full h-full object-contain"
             />
           ) : (

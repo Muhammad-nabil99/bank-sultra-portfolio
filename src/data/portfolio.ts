@@ -140,13 +140,13 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const PORTFOLIO_ASSETS = {
-  portrait: '/assets/project/avatar.png',
-  dinasLogo: '/assets/dinas.png',
+  portrait: '/assets/project/avatar.webp',
+  dinasLogo: '/assets/dinas.webp',
   kuraFlowLogo: '/assets/favicon.png',
   anoadevLogo: '/assets/project/anoadev-logo-nav.webp',
-  kuraflow: '/assets/project/kuraflow.png',
-  edutechFestival: '/assets/project/edutect-festival-btikp-sultra.png',
-  mediaBelajar: '/assets/project/media-belajar-btikp-sultra.png',
+  kuraflow: '/assets/project/kuraflow.webp',
+  edutechFestival: '/assets/project/edutect-festival-btikp-sultra.webp',
+  mediaBelajar: '/assets/project/media-belajar-btikp-sultra.webp',
 } as const;
 
 export interface SkillGroup {
@@ -260,7 +260,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     timeline: '04–28 November 2026',
     team: 1,
     contract: 'Part-time',
-    logo: '/assets/project/edutech-fesival-btikp-sultra/logo.png',
+    logo: '/assets/project/edutech-fesival-btikp-sultra/logo.webp',
     summary:
       'Mengembangkan platform resmi Edutech Festival BTIKP Sulawesi Tenggara 2026 secara mandiri untuk pendaftaran 17 Kabupaten/Kota serta portal panitia & juri.',
     highlights: [
@@ -729,40 +729,40 @@ export const SPEAKER_SESSIONS: SpeakerSession[] = [
       {
         label: 'Hari 1',
         images: [
-          narasumberImageUrl('bombana', 'hari-1', 'first-image-thumbnail.jpeg'),
+          narasumberImageUrl('bombana', 'hari-1', 'first-image-thumbnail.webp'),
           narasumberImageUrl(
             'bombana',
             'hari-1',
-            'WhatsApp Image 2026-12-23 at 14.51.05 (1).jpeg'
+            'WhatsApp Image 2026-12-23 at 14.51.05 (1).webp'
           ),
           narasumberImageUrl(
             'bombana',
             'hari-1',
-            'WhatsApp Image 2026-12-23 at 14.51.05 (2).jpeg'
+            'WhatsApp Image 2026-12-23 at 14.51.05 (2).webp'
           ),
           narasumberImageUrl(
             'bombana',
             'hari-1',
-            'WhatsApp Image 2026-12-23 at 14.51.07 (2).jpeg'
+            'WhatsApp Image 2026-12-23 at 14.51.07 (2).webp'
           ),
-          narasumberImageUrl('bombana', 'hari-1', 'last-image.jpeg'),
+          narasumberImageUrl('bombana', 'hari-1', 'last-image.webp'),
         ],
       },
       {
         label: 'Hari 2',
         images: [
-          narasumberImageUrl('bombana', 'hari-2', 'first-image-thumbnail.jpeg'),
+          narasumberImageUrl('bombana', 'hari-2', 'first-image-thumbnail.webp'),
           narasumberImageUrl(
             'bombana',
             'hari-2',
-            'WhatsApp Image 2026-12-23 at 14.51.02 (1).jpeg'
+            'WhatsApp Image 2026-12-23 at 14.51.02 (1).webp'
           ),
           narasumberImageUrl(
             'bombana',
             'hari-2',
-            'WhatsApp Image 2026-12-23 at 14.51.07 (1).jpeg'
+            'WhatsApp Image 2026-12-23 at 14.51.07 (1).webp'
           ),
-          narasumberImageUrl('bombana', 'hari-2', 'last-image.jpeg'),
+          narasumberImageUrl('bombana', 'hari-2', 'last-image.webp'),
         ],
       },
     ],
@@ -793,20 +793,20 @@ export const SPEAKER_SESSIONS: SpeakerSession[] = [
       {
         label: 'Dokumentasi',
         images: [
-          narasumberImageUrl('kendari', 'first-image-thumbnail.jpeg'),
+          narasumberImageUrl('kendari', 'first-image-thumbnail.webp'),
           narasumberImageUrl(
             'kendari',
-            'WhatsApp Image 2026-12-23 at 15.12.01.jpeg'
+            'WhatsApp Image 2026-12-23 at 15.12.01.webp'
           ),
           narasumberImageUrl(
             'kendari',
-            'WhatsApp Image 2026-12-23 at 15.12.01 (2).jpeg'
+            'WhatsApp Image 2026-12-23 at 15.12.01 (2).webp'
           ),
           narasumberImageUrl(
             'kendari',
-            'WhatsApp Image 2026-12-23 at 15.12.02 (1).jpeg'
+            'WhatsApp Image 2026-12-23 at 15.12.02 (1).webp'
           ),
-          narasumberImageUrl('kendari', 'last-image.jpeg'),
+          narasumberImageUrl('kendari', 'last-image.webp'),
         ],
       },
     ],
@@ -825,18 +825,18 @@ export const SPEAKER_SESSIONS: SpeakerSession[] = [
       {
         label: 'Dokumentasi',
         images: [
-          narasumberImageUrl('unaaha', 'first-image-thumbnail.jpeg'),
+          narasumberImageUrl('unaaha', 'first-image-thumbnail.webp'),
           narasumberImageUrl(
             'unaaha',
-            'WhatsApp Image 2026-12-23 at 15.02.47 (1).jpeg'
+            'WhatsApp Image 2026-12-23 at 15.02.47 (1).webp'
           ),
           narasumberImageUrl(
             'unaaha',
-            'WhatsApp Image 2026-12-23 at 15.02.47 (2).jpeg'
+            'WhatsApp Image 2026-12-23 at 15.02.47 (2).webp'
           ),
           narasumberImageUrl(
             'unaaha',
-            'WhatsApp Image 2026-12-23 at 15.03.43.jpeg'
+            'WhatsApp Image 2026-12-23 at 15.03.43.webp'
           ),
         ],
       },
@@ -868,42 +868,42 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'Redis',
       'Docker',
     ],
-    previewImage: '/assets/project/kuraflow-in/production-website.png',
+    previewImage: '/assets/project/kuraflow-in/production-website.webp',
     slides: [
       {
         stage: 'Planning',
         title: 'Planning & Perancangan Alur',
         description:
           'Penyusunan kebutuhan fitur, backlog sprint, serta alur pengelolaan arus kas dan operasional Kuraflow-in menggunakan pendekatan Agile.',
-        image: '/assets/project/kuraflow-in/planning.jpeg',
+        image: '/assets/project/kuraflow-in/planning.webp',
       },
       {
         stage: 'Development',
         title: 'Development (Implementasi Kode)',
         description:
           'Pengembangan aplikasi full-stack menggunakan React.js, REST API Node.js & Express.js, dan database relasional MySQL secara iteratif.',
-        image: '/assets/project/kuraflow-in/development.jpeg',
+        image: '/assets/project/kuraflow-in/development.webp',
       },
       {
         stage: 'Production · Website',
         title: 'Production Website Kuraflow-in',
         description:
           'Tampilan produksi aplikasi web Kuraflow-in dengan dashboard real-time untuk memantau pemasukan, pengeluaran, dan alur kerja secara efisien.',
-        image: '/assets/project/kuraflow-in/production-website.png',
+        image: '/assets/project/kuraflow-in/production-website.webp',
       },
       {
         stage: 'Production · Mobile',
         title: 'Production Mobile Kuraflow-in',
         description:
           'Tampilan produksi aplikasi mobile Kuraflow-in yang tersinkronisasi langsung dengan backend Node.js, Express.js, dan MySQL untuk akses cepat di perangkat bergerak.',
-        image: '/assets/project/kuraflow-in/production-mobile.png',
+        image: '/assets/project/kuraflow-in/production-mobile.webp',
       },
     ],
   },
   {
     id: 'edutech-festival',
     title: 'Edutech Festival BTIKP Sulawesi Tenggara',
-    logo: '/assets/project/edutech-fesival-btikp-sultra/logo.png',
+    logo: '/assets/project/edutech-fesival-btikp-sultra/logo.webp',
     platform: 'website',
     category: 'Website · Event Platform',
     year: '04–28 November 2026',
@@ -925,7 +925,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'Docker',
     ],
     previewImage:
-      '/assets/project/edutech-fesival-btikp-sultra/launcing-and-thumbnail.png',
+      '/assets/project/edutech-fesival-btikp-sultra/launcing-and-thumbnail.webp',
     liveUrl: 'https://edutech-festival-btikp.online/',
     slides: [
       {
@@ -933,14 +933,14 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         title: 'Perencanaan & Analisis Kebutuhan',
         description:
           'Diskusi perancangan bersama tim BTIKP Sulawesi Tenggara untuk menentukan alur pendaftaran, kategori lomba (Gim Edukasi & Media Interaktif), serta kriteria penilaian juri.',
-        image: '/assets/project/edutech-fesival-btikp-sultra/planning.jpeg',
+        image: '/assets/project/edutech-fesival-btikp-sultra/planning.webp',
       },
       {
         stage: 'Development',
         title: 'Pengembangan Full-Stack & Infrastruktur',
         description:
           'Implementasi antarmuka React.js + TypeScript, backend Laravel & PHP, database MySQL, serta penyiapan environment container Docker secara iteratif menggunakan Hybrid SDLC.',
-        image: '/assets/project/edutech-fesival-btikp-sultra/development.jpeg',
+        image: '/assets/project/edutech-fesival-btikp-sultra/development.webp',
       },
       {
         stage: 'Launching',
@@ -948,21 +948,21 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         description:
           'Tampilan portal resmi edutech-festival-btikp.online yang melayani pendaftaran dari 17 Kabupaten/Kota Sulawesi Tenggara serta akses Portal Panitia & Juri.',
         image:
-          '/assets/project/edutech-fesival-btikp-sultra/launcing-and-thumbnail.png',
+          '/assets/project/edutech-fesival-btikp-sultra/launcing-and-thumbnail.webp',
       },
       {
         stage: 'Launching · Live Usage',
         title: 'Penggunaan Langsung oleh Panitia & Juri',
         description:
           'Portal diakses langsung secara real-time melalui perangkat tablet saat proses verifikasi dan penjurian karya peserta di lokasi kegiatan.',
-        image: '/assets/project/edutech-fesival-btikp-sultra/launcing-2.JPG',
+        image: '/assets/project/edutech-fesival-btikp-sultra/launcing-2.webp',
       },
       {
         stage: 'Launching · Event',
         title: 'Pelaksanaan & Penganugerahan Pemenang',
         description:
           'Dokumentasi pelaksanaan EduTech Creative Festival BTIKP 2026 bersama peserta dan pemenang kategori Gim Edukasi dan Media Pembelajaran Interaktif.',
-        image: '/assets/project/edutech-fesival-btikp-sultra/launcing-3.JPG',
+        image: '/assets/project/edutech-fesival-btikp-sultra/launcing-3.webp',
       },
     ],
   },
@@ -982,7 +982,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     ],
     techStack: ['PHP', 'MySQL', 'Nginx', 'Redis', 'Docker', 'Cloudflare'],
     previewImage:
-      '/assets/project/media-belajar-sultra/production-thumbnail.png',
+      '/assets/project/media-belajar-sultra/production-thumbnail.webp',
     liveUrl: 'https://media-belajar.btikpsultra.online/',
     slides: [
       {
@@ -990,21 +990,21 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         title: 'Development (Implementasi Kode)',
         description:
           'Pengembangan portal Media Belajar Digital menggunakan PHP dan MySQL yang dikemas dengan Docker serta Cloudflare melalui pendekatan Agile SDLC.',
-        image: '/assets/project/media-belajar-sultra/development.jpeg',
+        image: '/assets/project/media-belajar-sultra/development.webp',
       },
       {
         stage: 'Production',
         title: 'Production — Portal Media Belajar Digital',
         description:
           'Tampilan produksi portal media-belajar.btikpsultra.online yang memudahkan guru dan siswa Provinsi Sulawesi Tenggara mengakses bahan ajar daring.',
-        image: '/assets/project/media-belajar-sultra/production-thumbnail.png',
+        image: '/assets/project/media-belajar-sultra/production-thumbnail.webp',
       },
       {
         stage: 'Launching',
         title: 'Launching Media Belajar Digital Sultra',
         description:
           'Dokumentasi peluncuran resmi Media Belajar Digital Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara.',
-        image: '/assets/project/media-belajar-sultra/launcing.JPG',
+        image: '/assets/project/media-belajar-sultra/launcing.webp',
       },
     ],
   },
@@ -1017,7 +1017,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     year: '22 Juni – 01 Juli 2026',
     sdlc: 'Waterfall',
     company: 'CV. Berdaya Mediatama',
-    previewImage: '/assets/project/spmb/production-1.png',
+    previewImage: '/assets/project/spmb/production-1.webp',
     tagline: 'Dari satu dokumen, menjadi sistem yang digunakan dalam skala besar.',
     summary:
       'SPMB SULTRA 2026 merupakan salah satu project terbesar yang kami kerjakan bersama tim beranggotakan 3 orang. Berawal dari satu dokumen dan hasil diskusi bersama Dinas Pendidikan Provinsi Sulawesi Tenggara, kami membangun sistem yang modern, mudah digunakan, dan dapat diakses melalui komputer, tablet, maupun smartphone.',
@@ -1052,70 +1052,70 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         title: 'Planning & Analisis Kebutuhan',
         description:
           'Penyusunan ruang lingkup sistem SPMB 2026 bersama pemangku kepentingan untuk memetakan alur pendaftaran jenjang SMA, SMK, dan SLB se-Sulawesi Tenggara.',
-        image: '/assets/project/spmb/planning-hari-pertama.jpeg',
+        image: '/assets/project/spmb/planning-hari-pertama.webp',
       },
       {
         stage: 'System Design',
         title: 'System Design (UML)',
         description:
           'Perancangan sistem menggunakan UML meliputi Use Case Diagram, Sequence Diagram, Class Diagram, dan Activity Diagram untuk memetakan alur serta hak akses multi-role (Siswa, Operator Sekolah, Superadmin).',
-        image: '/assets/project/spmb/system-design.jpeg',
+        image: '/assets/project/spmb/system-design.webp',
       },
       {
         stage: 'Development',
         title: 'Development (Implementasi Kode)',
         description:
           'Pengembangan kode frontend (React.js & TypeScript) dan backend (Laravel & PostgreSQL) beserta container Docker dan Cloudflare.',
-        image: '/assets/project/spmb/development.jpeg',
+        image: '/assets/project/spmb/development.webp',
       },
       {
         stage: 'Testing',
         title: 'Testing',
         description:
           'Pengujian fungsional dan validasi alur pendaftaran, unggah berkas, serta verifikasi operator sekolah sebelum tahap evaluasi dan produksi.',
-        image: '/assets/project/spmb/testing.jpeg',
+        image: '/assets/project/spmb/testing.webp',
       },
       {
         stage: 'Evaluation · Hari 1',
         title: 'Evaluasi Pelaksanaan Hari Pertama',
         description:
           'Evaluasi pelaksanaan hari pertama untuk meninjau hasil pengujian, kelengkapan fitur, dan masukan operasional sebelum masuk tahap produksi.',
-        image: '/assets/project/spmb/evaluation-hari-pertama.jpeg',
+        image: '/assets/project/spmb/evaluation-hari-pertama.webp',
       },
       {
         stage: 'Evaluation · Hari 2',
         title: 'Evaluasi Pelaksanaan Hari Kedua',
         description:
           'Evaluasi pelaksanaan hari kedua untuk memverifikasi seluruh penyempurnaan sehingga sistem siap dirilis ke tahap produksi.',
-        image: '/assets/project/spmb/evaluation-hari-kedua.jpeg',
+        image: '/assets/project/spmb/evaluation-hari-kedua.webp',
       },
       {
         stage: 'Production',
         title: 'Production — Portal Resmi SPMB 2026',
         description:
           'Peluncuran portal utama SPMB 2026 Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara lengkap dengan panduan, pengaduan, dan akses pendaftaran.',
-        image: '/assets/project/spmb/production-1.png',
+        image: '/assets/project/spmb/production-1.webp',
       },
       {
         stage: 'Production',
         title: 'Production — Landing Page, Dashboard SMA, SMK & Operator',
         description:
           'Tampilan produksi responsif lintas perangkat (Mobile, Tablet, Desktop) untuk Landing Page, Dashboard Siswa SMA, Dashboard Siswa SMK, dan Dashboard Operator Sekolah.',
-        image: '/assets/project/spmb/production-2.png',
+        image: '/assets/project/spmb/production-2.webp',
       },
       {
         stage: 'Bimtek',
         title: 'Bimtek Penggunaan Aplikasi',
         description:
           'Pendampingan dan bimbingan teknis operasional aplikasi SPMB bagi operator sekolah dan tim pengelola sebelum pendaftaran dibuka secara luas.',
-        image: '/assets/project/spmb/bimtek-penggunaan-app.jpeg',
+        image: '/assets/project/spmb/bimtek-penggunaan-app.webp',
       },
       {
         stage: 'Maintenance',
         title: 'Maintenance',
         description:
           'Pemeliharaan rutin, monitoring performa server, dan penanganan kendala teknis secara cepat selama periode pendaftaran berlangsung.',
-        image: '/assets/project/spmb/maintenance.jpeg',
+        image: '/assets/project/spmb/maintenance.webp',
       },
       {
         stage: 'Pelaksanaan MPLS',
@@ -1123,10 +1123,10 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         description:
           'Dokumentasi pelaksanaan MPLS pasca-SPMB di berbagai sekolah (terdiri dari 274 SMA dan 124 SMK dengan sekitar 60.000 pengguna). Menampilkan 4 dokumentasi sekolah serta +394 sekolah lainnya di seluruh Sulawesi Tenggara.',
         collageImages: [
-          '/assets/project/spmb/mpls-1.jpeg',
-          '/assets/project/spmb/mpls-2.jpeg',
-          '/assets/project/spmb/mpls-3.jpeg',
-          '/assets/project/spmb/mpls-4.jpeg',
+          '/assets/project/spmb/mpls-1.webp',
+          '/assets/project/spmb/mpls-2.webp',
+          '/assets/project/spmb/mpls-3.webp',
+          '/assets/project/spmb/mpls-4.webp',
         ],
         collageMoreCount: 394,
         collageMoreLabel: 'sekolah lainnya (274 SMA & 124 SMK)',
@@ -1143,7 +1143,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     sdlc: 'Waterfall',
     company: 'CV. ANOA NUSANTARA SOLUSI',
     previewImage:
-      '/assets/project/sikap/production-dashboard-desktop-for-pegawai.png',
+      '/assets/project/sikap/production-dashboard-desktop-for-pegawai.webp',
     summary:
       'Sistem informasi kenaikan pangkat pegawai berbasis web untuk mempermudah pengajuan, verifikasi berkas, dan monitoring status kenaikan pangkat di lingkungan Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara.',
     highlights: [
@@ -1167,35 +1167,35 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         title: 'Planning & Analisis Kebutuhan',
         description:
           'Pemetaan kebutuhan bisnis dan alur administrasi kenaikan pangkat pegawai bersama tim Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara.',
-        image: '/assets/project/sikap/planning.jpeg',
+        image: '/assets/project/sikap/planning.webp',
       },
       {
         stage: 'System Design',
         title: 'System Design (UML)',
         description:
           'Perancangan sistem menggunakan UML (Use Case, Sequence Diagram, Class Diagram, Activity Diagram) serta skema relasi data pegawai dan berkas SK.',
-        image: '/assets/project/sikap/design-system.jpeg',
+        image: '/assets/project/sikap/design-system.webp',
       },
       {
         stage: 'Development',
         title: 'Development (Implementasi Kode)',
         description:
           'Pengembangan antarmuka React.js & TypeScript, REST API Laravel & PHP, database MySQL, serta deployment container Docker dengan proteksi Cloudflare.',
-        image: '/assets/project/sikap/developement(code).jpeg',
+        image: '/assets/project/sikap/developement(code).webp',
       },
       {
         stage: 'Testing',
         title: 'Testing',
         description:
           'Pengujian fungsional pada modul pengajuan pegawai, unggah berkas, validasi SK, dan hak akses admin untuk memastikan sistem bebas kendala.',
-        image: '/assets/project/sikap/testing.jpeg',
+        image: '/assets/project/sikap/testing.webp',
       },
       {
         stage: 'Evaluation',
         title: 'Evaluation',
         description:
           'Evaluasi hasil pengujian dan penyesuaian akhir terhadap alur verifikasi dokumen sebelum sistem dirilis ke lingkungan produksi.',
-        image: '/assets/project/sikap/evaluation.jpeg',
+        image: '/assets/project/sikap/evaluation.webp',
       },
       {
         stage: 'Production · Pegawai',
@@ -1203,7 +1203,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         description:
           'Portal pegawai versi desktop untuk melihat status pangkat, kelengkapan profil, kelengkapan data SK, unggah berkas, serta manajemen arsip secara terpusat.',
         image:
-          '/assets/project/sikap/production-dashboard-desktop-for-pegawai.png',
+          '/assets/project/sikap/production-dashboard-desktop-for-pegawai.webp',
       },
       {
         stage: 'Production · Mobile',
@@ -1211,28 +1211,28 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         description:
           'Tampilan responsif versi mobile agar pegawai dapat memantau status pengajuan kenaikan pangkat kapan saja langsung dari smartphone.',
         image:
-          '/assets/project/sikap/production-dashboard-mobile-for-pegawai.png',
+          '/assets/project/sikap/production-dashboard-mobile-for-pegawai.webp',
       },
       {
         stage: 'Production · Admin',
         title: 'Dashboard SIKAP untuk Admin',
         description:
           'Panel admin terpusat untuk verifikasi berkas pengajuan pegawai, pengelolaan konten layanan, serta monitoring data kepegawaian.',
-        image: '/assets/project/sikap/production-dashboard-for-admin.png',
+        image: '/assets/project/sikap/production-dashboard-for-admin.webp',
       },
       {
         stage: 'Bimtek · 1',
         title: 'Bimbingan Teknis Penggunaan Aplikasi (Sesi 1)',
         description:
           'Sosialisasi dan bimbingan teknis pengoperasian SIKAP bagi admin dan perwakilan pegawai.',
-        image: '/assets/project/sikap/bimtek-1.jpeg',
+        image: '/assets/project/sikap/bimtek-1.webp',
       },
       {
         stage: 'Bimtek · 2',
         title: 'Bimbingan Teknis Penggunaan Aplikasi (Sesi 2)',
         description:
           'Pendampingan praktik langsung alur pengajuan, verifikasi dokumen, dan penyelesaian kendala operasional di lapangan.',
-        image: '/assets/project/sikap/bimtek-2.jpeg',
+        image: '/assets/project/sikap/bimtek-2.webp',
       },
     ],
   },
@@ -1247,7 +1247,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     sdlc: 'Waterfall',
     company: 'CV. ANOA NUSANTARA SOLUSI',
     previewImage:
-      '/assets/project/website-profil-dan-dashboard/production-website-profil.jpeg',
+      '/assets/project/website-profil-dan-dashboard/production-website-profil.webp',
     liveUrl: 'https://dinas.btikpsultra.online/',
     summary:
       'Website profil resmi dan dashboard manajemen konten Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara untuk publikasi informasi publik, berita, agenda, layanan, PPID, dan produk hukum.',
@@ -1262,28 +1262,28 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         title: 'Planning & Analisis Kebutuhan',
         description:
           'Perencanaan struktur informasi, ruang lingkup portal publik, serta kebutuhan manajemen konten bersama Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara.',
-        image: '/assets/project/website-profil-dan-dashboard/planning.jpeg',
+        image: '/assets/project/website-profil-dan-dashboard/planning.webp',
       },
       {
         stage: 'System Design',
         title: 'Design System (UML)',
         description:
           'Perancangan sistem menggunakan UML meliputi Use Case Diagram, Sequence Diagram, Class Diagram, dan Activity Diagram untuk portal profil dan dashboard admin.',
-        image: '/assets/project/website-profil-dan-dashboard/design-system.jpeg',
+        image: '/assets/project/website-profil-dan-dashboard/design-system.webp',
       },
       {
         stage: 'Development',
         title: 'Development (Implementasi Kode)',
         description:
           'Implementasi kode frontend portal profil dan dashboard admin beserta integrasi backend API dan database relasional MySQL.',
-        image: '/assets/project/website-profil-dan-dashboard/development.jpeg',
+        image: '/assets/project/website-profil-dan-dashboard/development.webp',
       },
       {
         stage: 'Testing',
         title: 'Testing',
         description:
           'Pengujian fungsional seluruh modul publikasi konten, responsivitas antarmuka, dan validasi hak akses dashboard admin sebelum peluncuran.',
-        image: '/assets/project/website-profil-dan-dashboard/testing.jpeg',
+        image: '/assets/project/website-profil-dan-dashboard/testing.webp',
       },
       {
         stage: 'Production · Profil',
@@ -1291,7 +1291,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         description:
           'Tampilan produksi website profil resmi Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara di dinas.btikpsultra.online.',
         image:
-          '/assets/project/website-profil-dan-dashboard/production-website-profil.jpeg',
+          '/assets/project/website-profil-dan-dashboard/production-website-profil.webp',
       },
       {
         stage: 'Production · Admin',
@@ -1299,21 +1299,21 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         description:
           'Tampilan produksi dashboard admin untuk mengelola logo, hero section, bidang, layanan, berita, agenda, pengumuman, PPID, dan produk hukum.',
         image:
-          '/assets/project/website-profil-dan-dashboard/production-website-admin.png',
+          '/assets/project/website-profil-dan-dashboard/production-website-admin.webp',
       },
       {
         stage: 'Launching · 1',
         title: 'Launching Website Profil (Sesi 1)',
         description:
           'Dokumentasi peluncuran resmi Website dan Dashboard Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara.',
-        image: '/assets/project/website-profil-dan-dashboard/launcing-1.jpeg',
+        image: '/assets/project/website-profil-dan-dashboard/launcing-1.webp',
       },
       {
         stage: 'Launching · 2',
         title: 'Launching Website Profil (Sesi 2)',
         description:
           'Dokumentasi sesi lanjutan peluncuran dan serah terima operasional portal bersama jajaran Dinas Pendidikan dan Kebudayaan Provinsi Sulawesi Tenggara.',
-        image: '/assets/project/website-profil-dan-dashboard/launcing-2.jpeg',
+        image: '/assets/project/website-profil-dan-dashboard/launcing-2.webp',
       },
     ],
   },
@@ -1332,28 +1332,28 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'Dirancang untuk pengalaman penggunaan mobile yang cepat dan praktis.',
     ],
     techStack: ['React Native', 'Laravel', 'PHP', 'MySQL', 'Docker'],
-    previewImage: '/assets/project/kuraflow-in/production-mobile.png',
+    previewImage: '/assets/project/kuraflow-in/production-mobile.webp',
     slides: [
       {
         stage: 'Planning',
         title: 'Planning & Perancangan Alur',
         description:
           'Penyusunan kebutuhan fitur, backlog sprint, serta alur pengelolaan arus kas dan operasional Kuraflow-in menggunakan pendekatan Agile.',
-        image: '/assets/project/kuraflow-in/planning.jpeg',
+        image: '/assets/project/kuraflow-in/planning.webp',
       },
       {
         stage: 'Development',
         title: 'Development (Implementasi Kode)',
         description:
           'Pengembangan aplikasi mobile React Native yang terhubung ke REST API Laravel & PHP dan database MySQL.',
-        image: '/assets/project/kuraflow-in/development.jpeg',
+        image: '/assets/project/kuraflow-in/development.webp',
       },
       {
         stage: 'Production · Mobile',
         title: 'Production Mobile Kuraflow-in',
         description:
           'Tampilan produksi aplikasi mobile Kuraflow-in untuk memantau aktivitas dan laporan harian langsung dari perangkat Android.',
-        image: '/assets/project/kuraflow-in/production-mobile.png',
+        image: '/assets/project/kuraflow-in/production-mobile.webp',
       },
     ],
   },

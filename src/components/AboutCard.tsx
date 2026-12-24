@@ -19,31 +19,31 @@ const ABOUT_PHOTOS: AboutPhoto[] = [
     objectPosition: 'object-top',
   },
   {
-    src: '/assets/project/website-profil-dan-dashboard/launcing-1.jpeg',
+    src: '/assets/project/website-profil-dan-dashboard/launcing-1.webp',
     captionId: 'Launching · Website Profil Dinas Pendidikan Sultra',
     captionEn: 'Launch · Provincial Education Office Website',
     objectPosition: 'object-center',
   },
   {
-    src: '/assets/project/edutech-fesival-btikp-sultra/launcing-3.JPG',
+    src: '/assets/project/edutech-fesival-btikp-sultra/launcing-3.webp',
     captionId: 'Edutech Creative Festival BTIKP 2026',
     captionEn: 'Edutech Creative Festival BTIKP 2026',
     objectPosition: 'object-center',
   },
   {
-    src: '/assets/project/spmb/bimtek-penggunaan-app.jpeg',
+    src: '/assets/project/spmb/bimtek-penggunaan-app.webp',
     captionId: 'Bimtek · SPMB SULTRA 2026',
     captionEn: 'Technical Training · SPMB SULTRA 2026',
     objectPosition: 'object-center',
   },
   {
-    src: '/assets/project/sikap/planning.jpeg',
+    src: '/assets/project/sikap/planning.webp',
     captionId: 'Planning · SIKAP Kepegawaian Sultra',
     captionEn: 'Planning · SIKAP Promotion System',
     objectPosition: 'object-center',
   },
   {
-    src: '/assets/project/spmb/evaluation-hari-kedua.jpeg',
+    src: '/assets/project/spmb/evaluation-hari-kedua.webp',
     captionId: 'Evaluasi · SPMB SULTRA 2026',
     captionEn: 'Evaluation · SPMB SULTRA 2026',
     objectPosition: 'object-center',
@@ -122,6 +122,9 @@ export function AboutCard() {
                   <img
                     src={photo.src}
                     alt={lang === 'id' ? photo.captionId : photo.captionEn}
+                    loading={isFront ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority={isFront ? 'high' : 'low'}
                     className={`w-full h-full object-cover ${photo.objectPosition ?? 'object-center'}`}
                   />
                 </button>

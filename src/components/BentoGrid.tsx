@@ -83,6 +83,8 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
                 <img
                   src={item.logo}
                   alt={item.heading}
+                  loading="lazy"
+                  decoding="async"
                   className="w-6 h-6 rounded-sm object-contain bg-light-surface-container-low border border-light-outline-variant p-0.5 shrink-0 mt-0.5"
                 />
                 <div className="min-w-0">
@@ -139,6 +141,8 @@ export function BentoGrid({ onBookCall, onSelectDetail }: BentoGridProps) {
                   <img
                     src={project.previewImage}
                     alt={project.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-8 h-6 rounded-sm object-cover object-top bg-light-surface-container-low border border-light-outline-variant shrink-0 mt-0.5"
                   />
                 ) : (
