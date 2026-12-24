@@ -98,7 +98,7 @@ const EXPERIENCE_EN: Record<
       'Led a 3-person team with CV. Berdaya Mediatama to build SPMB SULTRA 2026 serving ~60,000 users across 398 schools (274 high schools & 124 vocational schools) with zero downtime.',
     highlights: [
       'Developed the student registration portal & dashboards (SMA/SMK), school operator dashboard, and superadmin dashboard.',
-      'Delivered a Waterfall architecture using React.js, TypeScript, Laravel, MySQL, Nginx, Redis, Docker, and Cloudflare.',
+      'Delivered a Waterfall architecture using React.js, TypeScript, Laravel, PostgreSQL, Nginx, Redis, Docker, and Cloudflare.',
     ],
   },
   'exp-sikap': {
@@ -289,7 +289,7 @@ const PROJECT_EN: Record<
         stage: 'Development',
         title: 'Development (Code Implementation)',
         description:
-          'Built the React.js & TypeScript frontend and Laravel & MySQL backend with Docker, Nginx, Redis, and Cloudflare.',
+          'Built the React.js & TypeScript frontend and Laravel & PostgreSQL backend with Docker, Nginx, Redis, and Cloudflare.',
       },
       {
         stage: 'Testing',
@@ -477,7 +477,7 @@ const PROJECT_EN: Record<
     summary:
       'Mobile version of Kuraflow-in enabling convenient workflow and operational management directly from Android devices.',
     highlights: [
-      'Built with React Native and integrated with Node.js, Express.js, and MySQL.',
+      'Built with React Native and integrated with Laravel, PHP, and MySQL.',
       'Designed for a fast, practical mobile user experience.',
     ],
     slides: [
@@ -491,7 +491,7 @@ const PROJECT_EN: Record<
         stage: 'Development',
         title: 'Development (Code Implementation)',
         description:
-          'Developed the React Native mobile app connected to Node.js & Express.js REST APIs and MySQL.',
+          'Developed the React Native mobile app connected to Laravel & PHP REST APIs and MySQL.',
       },
       {
         stage: 'Production · Mobile',

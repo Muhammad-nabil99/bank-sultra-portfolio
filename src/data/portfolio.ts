@@ -140,9 +140,9 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const PORTFOLIO_ASSETS = {
-  portrait: '/assets/project/avatar.jpeg',
+  portrait: '/assets/project/avatar.png',
   dinasLogo: '/assets/dinas.png',
-  kuraFlowLogo : '/assets/favicon.png',
+  kuraFlowLogo: '/assets/favicon.png',
   anoadevLogo: '/assets/project/anoadev-logo-nav.webp',
   kuraflow: '/assets/project/kuraflow.png',
   edutechFestival: '/assets/project/edutect-festival-btikp-sultra.png',
@@ -164,8 +164,7 @@ export const ABOUT_CONTENT: AboutContent = {
   headline:
     'Building reliable, scalable end-to-end systems across the entire development lifecycle.',
   paragraphs: [
-    'I’m Muhammad Nabil, a Software Engineer with over a year of experience developing full-stack web and mobile applications, comfortable taking ownership of end-to-end systems across the full SDLC—from system design and automated CI/CD pipelines to production deployment. Driven by strong programming logic and adaptability, I thrive both independently and in collaborative teams, even under tight deadlines.',
-    'With a solid foundation in Object-Oriented Programming (OOP) and multi-language development—including Java, PHP (Laravel), JavaScript/TypeScript, React, and React Native—paired with hands-on experience in relational databases like PostgreSQL and MySQL, I focus on writing clean, maintainable code across diverse operating systems to deliver dependable banking and enterprise solutions.',
+    'Software Engineer with 1+ years of experience building full-stack web and mobile apps across the full SDLC—from architecture and CI/CD to deployment. Adaptable, logic-driven, and reliable under tight deadlines, whether working solo or with a team.',
   ],
   highlights: [
     { label: 'Role', value: 'Software Engineer' },
@@ -249,6 +248,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'MySQL',
       'Nginx',
       'Redis',
+      'Docker',
     ],
     projectId: 'kuraflow-web',
     projectPlatform: 'website',
@@ -313,14 +313,14 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Memimpin tim beranggotakan 3 orang bersama CV. Berdaya Mediatama dalam membangun SPMB SULTRA 2026 yang melayani ~60.000 pengguna dari 398 sekolah (274 SMA & 124 SMK) tanpa server down.',
     highlights: [
       'Mengembangkan portal pendaftaran & dashboard siswa (SMA/SMK), dashboard operator sekolah, dan dashboard superadmin.',
-      'Mengoptimalkan arsitektur Waterfall dengan React.js, TypeScript, Laravel, MySQL, Nginx, Redis, Docker, dan Cloudflare.',
+      'Mengoptimalkan arsitektur Waterfall dengan React.js, TypeScript, Laravel, PostgreSQL, Nginx, Redis, Docker, dan Cloudflare.',
     ],
     techStack: [
       'PHP',
       'Laravel',
       'TypeScript',
       'React.js',
-      'MySQL',
+      'PostgreSQL',
       'Nginx',
       'Redis',
       'Docker',
@@ -374,7 +374,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Memimpin tim 3 orang untuk pengembangan portal profil publik dan dashboard admin.',
       'Memastikan integrasi fitur berjalan sesuai jadwal dengan metode Waterfall.',
     ],
-    techStack: ['TypeScript', 'React.js', 'Laravel', 'PHP', 'MySQL'],
+    techStack: ['TypeScript', 'React.js', 'Laravel', 'PHP', 'MySQL', 'Docker'],
     projectId: 'website-profil-dikbud',
     projectPlatform: 'website',
   },
@@ -859,7 +859,15 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'Frontend responsif menggunakan React.js yang terhubung ke REST API Node.js & Express.js.',
       'Penyimpanan data relasional menggunakan MySQL dengan metode Agile SDLC.',
     ],
-    techStack: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Nginx', 'Redis'],
+    techStack: [
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MySQL',
+      'Nginx',
+      'Redis',
+      'Docker',
+    ],
     previewImage: '/assets/project/kuraflow-in/production-website.png',
     slides: [
       {
@@ -1032,7 +1040,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'Laravel',
       'TypeScript',
       'React.js',
-      'MySQL',
+      'PostgreSQL',
       'Nginx',
       'Redis',
       'Docker',
@@ -1057,7 +1065,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         stage: 'Development',
         title: 'Development (Implementasi Kode)',
         description:
-          'Pengembangan kode frontend (React.js & TypeScript) dan backend (Laravel & MySQL) beserta container Docker dan Cloudflare.',
+          'Pengembangan kode frontend (React.js & TypeScript) dan backend (Laravel & PostgreSQL) beserta container Docker dan Cloudflare.',
         image: '/assets/project/spmb/development.jpeg',
       },
       {
@@ -1247,7 +1255,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'Portal profil publik responsif untuk informasi bidang, layanan, berita, pengumuman, dan PPID.',
       'Dashboard admin terpusat untuk pengelolaan konten website secara mudah dan terstruktur.',
     ],
-    techStack: ['TypeScript', 'React.js', 'Laravel', 'PHP', 'MySQL'],
+    techStack: ['TypeScript', 'React.js', 'Laravel', 'PHP', 'MySQL', 'Docker'],
     slides: [
       {
         stage: 'Planning',
@@ -1320,10 +1328,10 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     summary:
       'Versi mobile Kuraflow-in untuk memudahkan akses dan pengelolaan alur kerja langsung dari perangkat Android.',
     highlights: [
-      'Dibangun menggunakan React Native dan terintegrasi dengan backend Node.js, Express.js, serta MySQL.',
+      'Dibangun menggunakan React Native dan terintegrasi dengan backend Laravel, PHP, serta MySQL.',
       'Dirancang untuk pengalaman penggunaan mobile yang cepat dan praktis.',
     ],
-    techStack: ['React Native', 'Node.js', 'Express.js', 'MySQL', 'Nginx', 'Redis'],
+    techStack: ['React Native', 'Laravel', 'PHP', 'MySQL', 'Docker'],
     previewImage: '/assets/project/kuraflow-in/production-mobile.png',
     slides: [
       {
@@ -1337,7 +1345,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
         stage: 'Development',
         title: 'Development (Implementasi Kode)',
         description:
-          'Pengembangan aplikasi mobile React Native yang terhubung ke REST API Node.js & Express.js dan database MySQL.',
+          'Pengembangan aplikasi mobile React Native yang terhubung ke REST API Laravel & PHP dan database MySQL.',
         image: '/assets/project/kuraflow-in/development.jpeg',
       },
       {
