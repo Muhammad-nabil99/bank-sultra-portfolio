@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { siFacebook, siGithub, siInstagram } from 'simple-icons';
 import { useLanguage } from '../context/LanguageContext';
 import { SOCIAL_LINKS, type SocialPlatform } from '../data/portfolio';
@@ -63,7 +64,15 @@ export function SocialIcon({ platform }: { platform: SocialPlatform }) {
 }
 
 export function Hero({ onBookCall }: HeroProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const cvHref =
+    lang === 'id'
+      ? '/assets/cv/CV_Muhammad_Nabil_ID.pdf'
+      : '/assets/cv/CV_Muhammad_Nabil_EN.pdf';
+  const cvFileName =
+    lang === 'id'
+      ? 'CV_Muhammad_Nabil_ID.pdf'
+      : 'CV_Muhammad_Nabil_EN.pdf';
 
   return (
     <section className="max-w-[540px] mx-auto w-full flex flex-col gap-gutter-lg pt-gutter-sm">
@@ -95,7 +104,7 @@ export function Hero({ onBookCall }: HeroProps) {
         </span>
       </h1>
 
-      <div className="flex flex-wrap items-center gap-gutter-md">
+      <div className="flex flex-wrap items-center gap-gutter-sm">
         <button
           id="book-call-btn"
           type="button"
@@ -104,7 +113,16 @@ export function Hero({ onBookCall }: HeroProps) {
         >
           <span>{t('Hubungi Saya!', 'Hit Me Up!')}</span>
         </button>
-        <p className="font-body text-body-md text-light-on-surface max-w-[300px] text-pretty">
+        <a
+          id="download-cv-btn"
+          href={cvHref}
+          download={cvFileName}
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-5 py-3 font-label text-label-md shadow-[0_1px_4px_rgba(0,0,0,0.03)] transition-all duration-state-change ease-state-change hover:border-light-outline hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.98]"
+        >
+          <Download className="w-4 h-4 text-brand-orange shrink-0" aria-hidden="true" />
+          <span>{t('Unduh CV', 'Download CV')}</span>
+        </a>
+        <p className="font-body text-body-md text-light-on-surface max-w-[300px] text-pretty w-full sm:w-auto mt-1 sm:mt-0">
           {t(
             'Silakan jelajahi portofolio saya dan hubungi saya — saya sangat senang bisa terhubung!',
             'Feel free to explore my portfolio and reach out — I’d love to connect!'
