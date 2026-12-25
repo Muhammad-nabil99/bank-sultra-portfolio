@@ -160,18 +160,28 @@ export interface AboutContent {
   highlights: { label: string; value: string }[];
 }
 
+
 export const ABOUT_CONTENT: AboutContent = {
   headline:
     'Building reliable, scalable end-to-end systems across the entire development lifecycle.',
+
   paragraphs: [
-    'Software Engineer with 1+ years of experience building full-stack web and mobile apps across the full SDLC—from architecture and CI/CD to deployment. Adaptable, logic-driven, and reliable under tight deadlines, whether working solo or with a team.',
+    `Hi, I'm Nabil, a software engineer from Kendari, Indonesia. I build web and mobile apps that solve practical problems, especially in education and public services.
+
+One project I'm proud of is SPMB SULTRA 2026, where I led a team of 3 to build a system for around 60,000 users from 398 schools. It ran with no server downtime.
+
+I mostly work with React.js, React Native, TypeScript, Laravel and Docker. I also enjoy sharing what I know, and I've led AI and coding workshops for teachers across Southeast Sulawesi.
+
+Have a project in mind? Let's talk.`,
   ],
+
   highlights: [
     { label: 'Role', value: 'Software Engineer' },
     { label: 'Focus', value: 'Full-Stack Web & Mobile' },
     { label: 'Core Strength', value: 'UI Craft & Scalable APIs' },
   ],
 };
+
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'About', href: '#about' },
